@@ -18,8 +18,8 @@
 \newfontfamily\arabicfonttt[Script=Arabic,Scale=1.0]{trado.ttf}
 
 %% English text embedded in Arabic document
-\newfontfamily\englishfont{Times New Roman}
-\setmainfont{Times New Roman}          % fix TU/ptm warnings from IEEEtran remnants
+\newfontfamily\englishfont[Ligatures=TeX]{Times New Roman}
+\setmainfont[Ligatures=TeX]{Times New Roman}          % fix TU/ptm warnings from IEEEtran remnants
 
 %% ─── Page Layout ─────────────────────────────────────────────────────────────
 \usepackage[a4paper,
@@ -49,9 +49,9 @@
   {\Huge\centering}
   []
 \titlespacing*{\section}{0pt}{0pt}{3.5ex}
-\newcommand{\sectionbreak}{\clearpage}
+\newcommand{\sectionbreak}{\clearpage\thispagestyle{plain}}
 
-%% Unnumbered sections (abstract, references, preprint note): large, centered
+%% Unnumbered sections (abstract, references, appendix): large, centered
 \titleformat{name=\section,numberless}[block]
   {\Large\bfseries\centering}
   {}{0em}{}[]
@@ -86,13 +86,16 @@
 
 %% ─── Running Header / Footer ─────────────────────────────────────────────────
 \usepackage{fancyhdr}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[R]{\small\textarabic{الإخفاء اللغوي للمعلومات المدرك للسياق}}
-\renewcommand{\headrulewidth}{0.4pt}
-\fancyfoot[C]{\small\thepage}
+\newcommand{\thesisheader}{\ifnum\value{section}>0 \arabicchapterlabel\else الإخفاء اللغوي للمعلومات المدرك للسياق\fi}
+\fancypagestyle{thesis}{%
+  \fancyhf{}%
+  \fancyhead[R]{\small\textarabic{\thesisheader}}%
+  \renewcommand{\headrulewidth}{0.4pt}%
+  \fancyfoot[C]{\small\thepage}%
+}
+\pagestyle{thesis}
 
-%% Plain style for title page (no header/footer except page number)
+%% Plain style for title page and chapter opening pages
 \fancypagestyle{plain}{%
   \fancyhf{}%
   \renewcommand{\headrulewidth}{0pt}%
@@ -181,32 +184,32 @@
   }
   \end{LTR}
 
-  \vspace*{3.05cm}
+  \vspace*{2.0cm}
   \begin{center}
   {\bfseries\Large رسالة ماجستير\par}
 
-  \vspace{2.05cm}
+  \vspace{1.5cm}
   {\bfseries\Large
   الإخفاء اللغوي للمعلومات المدرك للسياق:\\[0.25em]
  أسلوب توليدي باستخدام نماذج اللغة الكبيرة\par}
 
-  \vspace{1.75cm}
+  \vspace{1.35cm}
   {\bfseries إعداد\par}
 
-  \vspace{0.55cm}
+  \vspace{0.50cm}
  {\bfseries\Large نصوح العلبي \par}
 
-  \vspace{1.45cm}
+  \vspace{1.15cm}
   {\bfseries\Large إشراف\par}
 
-  \vspace{0.55cm}
+  \vspace{0.50cm}
   {\bfseries\Large د.رياض سنبل\par}
 
   \vspace{0.90cm}
-  % {\normalsize
-  % أعدت هذه الرسالة لنيل درجة الماجستير في المعلوماتية\\
-  % ( الذكاء الصنعي ومعالجة اللغات الطبيعية )\\
-  % 2026\par}
+  {\normalsize
+  أُعدّت هذه الرسالة لنيل درجة الماجستير في المعلوماتية\\
+  (الذكاء الصنعي ومعالجة اللغات الطبيعية)\\
+  \EN{2026}\par}
   \end{center}
   \end{titlepage}
 }
@@ -216,20 +219,17 @@
 
 \makehiastcover
 
+\pagenumbering{roman}
+\pagestyle{plain}
+
 \begin{abstract}
 \input{sections/abstract.tex}
 \end{abstract}
 
 \begin{arabickeywords}
-الإخفاء اللغوي للمعلومات، نماذج اللغة الكبيرة، \EN{LLMs}، معالجة اللغة الطبيعية،
-الإخفاء عبر واجهة نموذج لغة، التضمين الدلالي، سير عمل يعتمد على وكلاء برمجيين، صعوبة ملاحظة الرسالة.
+الإخفاء اللغوي للمعلومات المدرك للسياق، نماذج اللغة الكبيرة (\EN{LLMs})، معالجة اللغات الطبيعية،
+الإخفاء وفق نهج الصندوق الأسود، التضمين الدلالي، صعوبة ملاحظة الرسالة.
 \end{arabickeywords}
-
-\section*{ملاحظة ما قبل النشر}
-\begin{center}
-\small هذه المخطوطة نسخة ما قبل النشر مؤرخة في 17 تشرين الأول/أكتوبر 2026.
-\end{center}
-\bigskip
 
 \clearpage
 \tableofcontents
@@ -239,6 +239,9 @@
 \listoftables
 
 \clearpage
+\pagenumbering{arabic}
+\pagestyle{thesis}
+\thispagestyle{plain}
 
 \input{sections/introduction.tex}
 \input{sections/background.tex}
@@ -248,12 +251,18 @@
 \input{sections/evaluation.tex}
 \input{sections/conclusion.tex}
 
+\clearpage
+\renewcommand{\thesisheader}{المراجع}
+\thispagestyle{plain}
 \begin{otherlanguage}{english}
 \renewcommand{\refname}{المراجع}
 \bibliographystyle{IEEEtran}
 \bibliography{bibliography}
 \end{otherlanguage}
 
+\clearpage
+\renewcommand{\thesisheader}{الملحق}
+\thispagestyle{plain}
 \input{sections/judge_supplement.tex}
 
 \end{document}
