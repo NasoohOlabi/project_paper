@@ -154,7 +154,7 @@ The full prompt is reproduced in Appendix~\ref{app:judge-material}.
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth,height=0.55\textheight,keepaspectratio]{../common/figures/llm_judge_standout}
-\Description{A ten-comment Reddit thread with one machine-generated comment highlighted at slot one; a magnifying-glass annotation shows the judge picked that slot with 93 percent confidence; a bar chart below shows our method was picked out as the inserted comment 51.6 percent of the time versus 28.3 percent for ZLG, against a 10 percent chance baseline.}
+\Description{The judge identified our insertion with 93 percent confidence and missed ZLG. Across 244 posts, detection rates were 51.6 percent for our method and 28.3 percent for ZLG. Chance was 10 percent.}
 \caption{Standout detection, worked example. The judge is shown the full thread and finds our inserted comment at 93\% confidence; ZLG's~\cite{lin2024zero} comment, inserted in a separate task, is missed. Across all 244 posts, ZLG~\cite{lin2024zero} is picked out less often (28.3\% versus 51.6\%), against a 10\% chance baseline.}
 \label{fig:judge-standout}
 \end{figure}
