@@ -1,0 +1,21 @@
+{
+  "source_sha256": {
+    "attribution_tasks.jsonl": "1ebdcc6bce6461dfeaea25490f0a158c2b8c5660eda9f7ae2ca7ffc4cb25a97f",
+    "attribution_answer_key.jsonl": "d1e4b30219aa104e6f7666b904d9569c9798e98e1970b4b5e81d2b937fd4f1df",
+    "attribution_judgments.jsonl": "eafe7f6815e833135e31f1d12bb17965b329db3f4e636d15b7ae9d67c8021860",
+    "standout_judgments.jsonl": "e670311b5b8de000d9184bed9cd380fd17b4e58001bd098c633d41cbddbecbad"
+  },
+  "scoring": "Use the answer stored with each judged prompt, checked against the source title.",
+  "judgments": 732,
+  "separate_prompt_mismatches": 150,
+  "separate_key_mismatches": 51,
+  "exclusion": "For attribution only, omit both arms if the four displayed (subreddit, title, snippet) tuples are not distinct.",
+  "excluded_posts": [
+    "1m3htqx",
+    "1mn1ppn",
+    "1moxmux",
+    "1mp2r91",
+    "1my3pie",
+    "1n8fp1b"
+  ]
+}

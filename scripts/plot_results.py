@@ -2,6 +2,7 @@
 to extract the paired observations from the original sibling experiment.
 """
 import csv
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -19,13 +20,60 @@ DATA = ROOT / "common/data"
 SOURCE = (ROOT.parent / "stego-side-wing/metrics/zlg_comparison_runs"
           / "zlg_lucid_fresh_6x_20260815_independent_unique_judge/comparison_dataset")
 CSV = DATA / "judge_pairs.csv"
+AUDIT = DATA / "attribution_audit.json"
 METHODS = ["our_method", "zlg", "human"]
 NAMES = ["Our method", "ZLG", "Human"]
 COLORS = ["#187461", "#365c9a", "#687480"]
 EXAMPLE = "1lqu69t"
 
 
+def audit_attribution():
+    """Keep the original scores. Audit the options actually presented, before scoring."""
+    hashes = {}
+
+    def records(name):
+        raw = (SOURCE / "codex_judgments" / name).read_bytes()
+        hashes[name] = hashlib.sha256(raw).hexdigest()
+        rows = [json.loads(line) for line in raw.splitlines()]
+        by_id = {r["task_id"]: r for r in rows}
+        assert len(rows) == len(by_id)
+        return by_id
+
+    tasks = records("attribution_tasks.jsonl")
+    keys = records("attribution_answer_key.jsonl")
+    judged = records("attribution_judgments.jsonl")
+    assert tasks.keys() == keys.keys() == judged.keys() and len(judged) == 732
+    titles = {r["post_id"]: r["prompt_fields"]["post_title"]
+              for r in records("standout_judgments.jsonl").values()}
+    slates = {}
+    excluded = set()
+    prompt_changes = key_changes = 0
+    for tid, row in judged.items():
+        post, fields = row["post_id"], row["prompt_fields"]
+        prompt_changes += tasks[tid]["prompt_fields"] != fields
+        key_changes += keys[tid]["answer"] != row["answer"]
+        options = tuple(tuple(fields[f"{k}_{i}"] for k in ("sub", "title", "snippet"))
+                        for i in range(1, 5))
+        index = row["answer"]["thread_index"]
+        assert 1 <= index <= 4 and options[index - 1][1] == titles[post]
+        assert slates.setdefault(post, (options, index)) == (options, index)
+        if len(set(options)) < 4:
+            assert options.count(options[index - 1]) > 1
+            excluded.add(post)
+    assert len(slates) == 244
+    return {
+        "source_sha256": hashes,
+        "scoring": "Use the answer stored with each judged prompt, checked against the source title.",
+        "judgments": len(judged),
+        "separate_prompt_mismatches": prompt_changes,
+        "separate_key_mismatches": key_changes,
+        "exclusion": "For attribution only, omit both arms if the four displayed (subreddit, title, snippet) tuples are not distinct.",
+        "excluded_posts": sorted(excluded),
+    }
+
+
 def extract():
+    audit = audit_attribution()
     posts = {}
     for metric in ("standout", "weak_link", "suspicion", "attribution", "register"):
         path = SOURCE / "codex_judgments" / f"{metric}_judgments.jsonl"
@@ -52,6 +100,7 @@ def extract():
         writer.writeheader()
         for post, row in sorted(posts.items()):
             writer.writerow(dict(post_id=post, **row))
+    AUDIT.write_text(json.dumps(audit, indent=2) + "\n", encoding="utf8")
 
 
 def auc(scores, controls):
@@ -59,12 +108,12 @@ def auc(scores, controls):
     return mean((x > y) + 0.5 * (x == y) for x in scores for y in controls)
 
 
-def draw(name, title, example, values, chance=None, unit="rate"):
+def draw(name, title, example, values, chance=None, unit="rate", population="All 244 posts"):
     fig, ax = plt.subplots(figsize=(9, 3.65))
     fig.subplots_adjust(left=.17, right=.88, top=.63, bottom=.15)
     fig.text(.035, .89, title, fontsize=16, weight="bold", color="#17334b")
     fig.text(.035, .775, f"Example  ·  {EXAMPLE}     {example}", fontsize=11)
-    fig.text(.035, .66, "All 244 posts", weight="bold", color="#17334b")
+    fig.text(.035, .66, population, weight="bold", color="#17334b")
     limit = 5 if unit == "score" else 1
     assert all(0 <= v <= limit for v in values)
     bars = ax.barh(NAMES[:len(values)], values, height=.54, color=COLORS)
@@ -128,8 +177,20 @@ def main():
     draw("suspicion_auroc", "Suspicion AUROC against human comments",
          "Scores out of 100:   " + "     ".join(f"{n}: {ex['suspicion_'+m]}" for n,m in zip(NAMES,METHODS)),
          areas, .5, "auc")
+    audit = json.loads(AUDIT.read_text(encoding="utf8"))
+    excluded = set(audit["excluded_posts"])
+    distinct = [r for r in rows if r["post_id"] not in excluded]
+    assert len(distinct) == 238 and ex in distinct
+    def attribution_counts(sample):
+        return [sum(int(r[f"attribution_{m}"]) for r in sample) for m in METHODS[:2]]
+
+    correct = attribution_counts(distinct)
+    assert attribution_counts(rows) == [218, 183] and correct == [212, 178], (
+        "Review the attribution table and captions"
+    )
     draw("thread_attribution", "Correct thread identified", example("attribution"),
-         averages("attribution"), .25)
+         [count / len(distinct) for count in correct], .25,
+         population=f"{len(distinct)} posts with four distinct options")
     draw("register_fit", "Mean register fit (rating scale 1–5)",
          "     ".join(f"{n}: {ex['register_'+m]}/5" for n,m in zip(NAMES,METHODS[:2])),
          averages("register"), unit="score")

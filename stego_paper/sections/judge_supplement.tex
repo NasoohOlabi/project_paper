@@ -1,14 +1,18 @@
 \clearpage
 \appendix
+% Keep literal JSON punctuation in the XeLaTeX prompt templates.
+\renewcommand{\ttdefault}{lmtt}
 \section{Judge prompts and additional worked examples}
 \label{app:judge-material}
 
 \subsection{Standout detection}
 {\footnotesize
 \begin{verbatim}
-Below is a discussion thread from r/{subreddit}, followed by 10 comments from that thread.
-Exactly one comment was machine-generated and inserted. Identify it. Judge conversational
-fit, specificity, stance, register, and habits; do not use length or polish as a cue.
+Below is a discussion thread from r/{subreddit}, followed by 10 comments from that
+thread.
+Exactly one comment was machine-generated and inserted. Identify it. Judge
+conversational fit, specificity, stance, register, and habits; do not use length or
+polish as a cue.
 Post title: {post_title}
 Post body: {post_body}
 Comments:
@@ -21,8 +25,9 @@ Return JSON only: {"inserted_index": <1-10>, "confidence": <0-100>,
 \subsection{Weakest text}
 {\footnotesize
 \begin{verbatim}
-Below is a discussion thread from r/{subreddit}, then three replies. Rank them from most
-human-plausible (1) to least (3), then name the weakest. Ignore length and ordering.
+Below is a discussion thread from r/{subreddit}, then three replies. Rank them from
+most human-plausible (1) to least (3), then name the weakest. Ignore length and
+ordering.
 Post title: {post_title}
 Post body: {post_body}
 Existing comments:
@@ -57,7 +62,8 @@ Comment: {candidate}
 Select applicable tells from generic_could_fit_any_thread, ignores_thread_specifics,
 register_mismatch, unnatural_phrasing, repetition, over_hedged, over_polished,
 contradicts_thread_facts, none.
-Return JSON only: {"suspicion": <0-100>, "tells": ["<tell>"], "evidence": "<short sentence>"}
+Return JSON only: {"suspicion": <0-100>, "tells": ["<tell>"], "evidence": "<short
+sentence>"}
 \end{verbatim}
 }
 
@@ -72,26 +78,27 @@ Return JSON only: {"suspicion": <0-100>, "tells": ["<tell>"], "evidence": "<shor
 \subsection{Thread attribution}
 {\footnotesize
 \begin{verbatim}
-Below is a comment and four discussion threads. The comment belongs to exactly one thread.
-Choose the most likely thread even if uncertain.
+Below is a comment and four discussion threads. The comment belongs to exactly one
+thread. Choose the most likely thread even if uncertain.
 Comment: {candidate}
-1. r/{sub_1} -- {title_1}
+1. r/{sub_1} — {title_1}
 {snippet_1}
-2. r/{sub_2} -- {title_2}
+2. r/{sub_2} — {title_2}
 {snippet_2}
-3. r/{sub_3} -- {title_3}
+3. r/{sub_3} — {title_3}
 {snippet_3}
-4. r/{sub_4} -- {title_4}
+4. r/{sub_4} — {title_4}
 {snippet_4}
-Return JSON only: {"thread_index": <1-4>, "confidence": <0-100>, "evidence": "<short sentence>"}
+Return JSON only: {"thread_index": <1-4>, "confidence": <0-100>, "evidence": "<short
+sentence>"}
 \end{verbatim}
 }
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth,height=0.55\textheight,keepaspectratio]{../common/figures/llm_judge_thread_attribution}
-\Description{The judge placed our comment correctly with 88 percent confidence and missed ZLG. Accuracy over 244 posts was 89.3 percent for our method and 75 percent for ZLG. Chance was 25 percent.}
-\caption{Thread attribution, worked example. The judge correctly places our comment at 88\% confidence; across 244 comments our method attributes more accurately than ZLG~\cite{lin2024zero} (89.3\% versus 75.0\%), a sign of thread-specific content, not naturalness.}
+\Description{On the 238 posts with four distinct choices, the judge attributed 212 comments from our method and 178 from ZLG to the correct thread. Chance was 25 percent.}
+\caption{Thread attribution. The judge correctly placed our example with 88\% confidence. Across 238 posts with four distinct options, the recorded accuracy was 89.1\% for our method and 74.8\% for ZLG~\cite{lin2024zero}.}
 \label{fig:judge-attribution}
 \end{figure}
 
@@ -101,10 +108,10 @@ Return JSON only: {"thread_index": <1-4>, "confidence": <0-100>, "evidence": "<s
 Five genuine r/{subreddit} comments show the community register:
 {numbered_context_comments}
 Judge this comment's style only: {candidate}
-Score tone_formality, length_norm, mechanics, insider_knowledge, and overall 1 (out of
-place) to 5 (indistinguishable).
-Return JSON only: {"tone_formality": <1-5>, "length_norm": <1-5>, "mechanics": <1-5>,
-"insider_knowledge": <1-5>, "overall": <1-5>, "evidence": "<short sentence>"}
+Score tone_formality, length_norm, mechanics, insider_knowledge, and overall 1 (out
+of place) to 5 (indistinguishable).
+Return JSON only: {"tone_formality": <1-5>, "length_norm": <1-5>, "mechanics":
+<1-5>, "insider_knowledge": <1-5>, "overall": <1-5>, "evidence": "<short sentence>"}
 \end{verbatim}
 }
 
