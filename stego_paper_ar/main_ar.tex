@@ -86,10 +86,11 @@
 
 %% ─── Running Header / Footer ─────────────────────────────────────────────────
 \usepackage{fancyhdr}
-\newcommand{\thesisheader}{\ifnum\value{section}>0 \arabicchapterlabel\else الإخفاء اللغوي للمعلومات المدرك للسياق\fi}
+\renewcommand{\sectionmark}[1]{\markboth{\arabicchapterlabel}{}}
+\renewcommand{\subsectionmark}[1]{}
 \fancypagestyle{thesis}{%
   \fancyhf{}%
-  \fancyhead[R]{\small\textarabic{\thesisheader}}%
+  \fancyhead[R]{\small\textarabic{\leftmark}}%
   \renewcommand{\headrulewidth}{0.4pt}%
   \fancyfoot[C]{\small\thepage}%
 }
@@ -252,16 +253,15 @@
 \input{sections/conclusion.tex}
 
 \clearpage
-\renewcommand{\thesisheader}{المراجع}
 \thispagestyle{plain}
 \begin{otherlanguage}{english}
-\renewcommand{\refname}{المراجع}
+\renewcommand{\refname}{\protect\textarabic{المراجع}}
 \bibliographystyle{IEEEtran}
 \bibliography{bibliography}
 \end{otherlanguage}
 
 \clearpage
-\renewcommand{\thesisheader}{الملحق}
+\markboth{الملحق}{}
 \thispagestyle{plain}
 \input{sections/judge_supplement.tex}
 
