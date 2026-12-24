@@ -21,7 +21,7 @@ Return JSON only: {"inserted_index": <1-10>, "confidence": <0-100>,
 }
 \end{otherlanguage}
 
-\subsection*{التعليق الأقل شبهًا بالبشري}
+\subsection*{التعليق الأقل شبها بالبشري}
 \begin{otherlanguage}{english}
 {\fontsize{9}{11}\selectfont
 \begin{verbatim}
@@ -44,7 +44,7 @@ Return JSON only: {"weakest_index": <1-3>, "ranking": [<index>, <index>, <index>
 \begin{figure}[H]
 	\centering
 \includegraphics[width=\textwidth,height=0.55\textheight,keepaspectratio]{../common/figures/llm_judge_weakest_text}
-	\caption{اختيار التعليق الأقل شبهًا بالبشري. اختار المحكّم تعليقنا في المثال المعروض، لكن عبر الأزواج الـ\NUM{244} اختار تعليق \EN{ZLG}~\cite{lin2024zero} أكثر (\NUM{47.5\%}) من تعليقنا (\NUM{29.1\%}) أو التعليق البشري (\NUM{23.4\%}).}
+	\caption{اختيار التعليق الأقل شبها بالبشري. اختار المحكم تعليقنا في المثال المعروض، لكن عبر الأزواج الـ\NUM{244} اختار تعليق \EN{ZLG}~\cite{lin2024zero} أكثر (\NUM{47.5\%}) من تعليقنا (\NUM{29.1\%}) أو التعليق البشري (\NUM{23.4\%}).}
 	\label{fig:judge-weak-link}
 \end{figure}
 
@@ -72,7 +72,7 @@ sentence>"}
 \begin{figure}[H]
 	\centering
 \includegraphics[width=\textwidth,height=0.55\textheight,keepaspectratio]{../common/figures/llm_judge_suspicion_auroc}
-\caption{درجة الاشتباه، مثال من منشور واحد. أعطى المحكّم تعليقنا \NUM{82} وتعليق \EN{ZLG}~\cite{lin2024zero} عشر درجات. وعبر \NUM{244} زوجًا، بلغت قيمة \EN{AUROC} مقدار \NUM{0.661} لطريقتنا و\NUM{0.650} لـ\EN{ZLG}~\cite{lin2024zero}؛ أما اختبار درجات الاشتباه الخام المقترنة فلم يُظهر فرقًا واضحًا (\NUMM{p=0.385}).}
+\caption{درجة الاشتباه، مثال من منشور واحد. أعطى المحكم تعليقنا \NUM{82} وتعليق \EN{ZLG}~\cite{lin2024zero} عشر درجات. وعبر \NUM{244} زوجا، بلغت قيمة \EN{AUROC} مقدار \NUM{0.661} لطريقتنا و\NUM{0.650} لـ\EN{ZLG}~\cite{lin2024zero}؛ أما اختبار درجات الاشتباه الخام المقترنة فلم يظهر فرقا واضحا (\NUMM{p=0.385}).}
 	\label{fig:judge-suspicion}
 \end{figure}
 
@@ -100,7 +100,7 @@ sentence>"}
 \begin{figure}[H]
 	\centering
 \includegraphics[width=\textwidth,height=0.55\textheight,keepaspectratio]{../common/figures/llm_judge_thread_attribution}
-\caption{إسناد التعليق إلى محادثته. اختار المحكّم المحادثة الصحيحة لتعليقنا بثقة \NUM{88\%} في المثال المعروض. وفي المنشورات الـ\NUM{238} ذات الخيارات الأربعة المختلفة، بلغت نسبة الإسناد الصحيح \NUM{89.1\%} لطريقتنا و\NUM{74.8\%} لـ\EN{ZLG}~\cite{lin2024zero}.}
+\caption{إسناد التعليق إلى محادثته. اختار المحكم المحادثة الصحيحة لتعليقنا بثقة \NUM{88\%} في المثال المعروض. وفي المنشورات الـ\NUM{238} ذات الخيارات الأربعة المختلفة، بلغت نسبة الإسناد الصحيح \NUM{89.1\%} لطريقتنا و\NUM{74.8\%} لـ\EN{ZLG}~\cite{lin2024zero}.}
 	\label{fig:judge-attribution}
 \end{figure}
 
@@ -122,6 +122,6 @@ Return JSON only: {"tone_formality": <1-5>, "length_norm": <1-5>, "mechanics":
 \begin{figure}[H]
 	\centering
 \includegraphics[width=\textwidth,height=0.55\textheight,keepaspectratio]{../common/figures/llm_judge_register_fit}
-\caption{ملاءمة أسلوب التعليق للسياق. في المثال المعروض حصل \EN{ZLG}~\cite{lin2024zero} على \NUM{4/5} مقابل \NUM{2/5} لطريقتنا، بينما كان متوسط طريقتنا أعلى عبر \NUM{244} منشورًا (\NUM{3.193} مقابل \NUM{2.791}؛ اختبار إشارة على الفروق المقترنة بين الطريقتين \NUMM{p=0.00374}).}
+\caption{ملاءمة أسلوب التعليق للسياق. في المثال المعروض حصل \EN{ZLG}~\cite{lin2024zero} على \NUM{4/5} مقابل \NUM{2/5} لطريقتنا، بينما كان متوسط طريقتنا أعلى عبر \NUM{244} منشورا (\NUM{3.193} مقابل \NUM{2.791}؛ اختبار إشارة على الفروق المقترنة بين الطريقتين \NUMM{p=0.00374}).}
 	\label{fig:judge-register}
 \end{figure}
