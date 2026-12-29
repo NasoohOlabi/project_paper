@@ -2,7 +2,7 @@
 \label{sec:evaluation}
 \raggedbottom
 
-The evaluation follows the message from a plausible comment to a recovered payload. We first ask whether the generated comments fit their conversations compared with ZLG. We then examine whether their reply and topic choices let a receiver recover a complete message. Finally, the archive experiments examine reception when the parties independently acquire their public context; the prepared-context recovery is reported in Section~\ref{sec:october-recovery} and the archive reconstruction in Section~\ref{sec:fresh-archive}. A comment can read naturally yet carry a topic the receiver misidentifies, so each step answers a question that the preceding measurements alone cannot settle.
+We first ask whether the generated comments fit their conversations compared with ZLG. A comment can read naturally yet express a topic the receiver misidentifies. We therefore test complete-message recovery with prepared context (Section~\ref{sec:october-recovery}) and when each party separately obtains its inputs from the public archive (Section~\ref{sec:fresh-archive}). We then test whether the receiver can separate simultaneous messages across posts and recover them after losses (Section~\ref{sec:packet-evaluation}). We repeat the transfer on disjoint sets of posts, change the reader and the visible conversation, and compare the writing with archived replies (Section~\ref{sec:packet-validity}).
 
 This progression connects the research questions to the evidence. The methodology explains the embedding mechanism and shared inputs; the quality comparisons assess the resulting text, while the recovery experiments examine generation, extraction, and their failure causes. Preparation and transport checks help distinguish those causes within the larger communication process.
 
@@ -22,6 +22,8 @@ Data hashes detect differences between the parties' inputs but do not ensure sta
 \input{../common/data/october_recovery_values.tex}
 \input{../common/data/luna_development_values.tex}
 \input{../common/data/prompt_ablation_values.tex}
+\input{../common/data/transport_validity_values.tex}
+\input{sections/packet_tables.tex}
 
 \input{sections/datasets.tex}
 
@@ -53,6 +55,7 @@ Independent-payload development & \DevExact/\DevAttempted{} attempted exact; \De
 \hline
 Archive reconstruction panels & Six development and six untouched source posts & Independent public archive preparation, deterministic thread-only variant; Section~\ref{sec:fresh-archive}. \\
 \hline
+Messages across posts & Exact files and complete batches under loss, edits and ordinary activity & Known sender, two reading procedures and archived replies (Sections~\ref{sec:packet-evaluation} and~\ref{sec:packet-validity}). \\ \hline
 \end{tabularx}
 \end{table}
 
@@ -375,6 +378,12 @@ The run made \DevCalls{} CLI calls (\DevSenderCalls{} sender-side, including rej
 \FloatBarrier
 \input{sections/fresh_archive.tex}
 \FloatBarrier
+\input{sections/packet_evaluation.tex}
+\input{sections/packet_scale.tex}
+\input{sections/packet_replay.tex}
+\FloatBarrier
+\input{sections/packet_validity.tex}
+\FloatBarrier
 \input{sections/research_answers.tex}
 
 \subsection{What these comparisons do not show}
@@ -386,7 +395,8 @@ Domain texts broaden the topics related to the post in our method. They may intr
 The judge result is about the unique-ZLG-output subset~\cite{lin2024zero}, one pair per post.
 The initial configuration table covers one comment-topic capacity configuration and one baseline service configuration, with reused posts and audit-assisted reconstruction on our side.
 KL/JSD, synthetic detection, and grouped passive-detector ROC-AUC are computed by later runners and are not in the fixed comment-quality dataset.
-A dedicated steganalysis and editing-attack evaluation remains future work.
-This paper does not claim a security advantage for either method.
+
+\paragraph{Scope of the transfer tests.}
+The edits, losses and simulated account activity in Sections~\ref{sec:packet-replay} and~\ref{sec:packet-drift} changed archived conversations under controlled conditions. They leave open how often readers can reconstruct topics after real edits and how a detector would assess the timing and frequency of all replies from one account. The separate blinded review used three models on a subset of posts with suitable archived replies. Neither study establishes a security advantage for either method.
 \FloatBarrier
 \flushbottom

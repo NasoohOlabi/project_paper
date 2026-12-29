@@ -1,0 +1,1476 @@
+{
+  "cohort": {
+    "batches": 11,
+    "messages": 24,
+    "distinct_payloads": 16,
+    "exact": 24,
+    "source_bytes": 976,
+    "planned": 1888,
+    "emitted": 1706,
+    "attempted": 1954,
+    "correct_packets": 1706
+  },
+  "excluding_repeated_topics": {
+    "batches": 8,
+    "messages": 18,
+    "distinct_payloads": 10,
+    "exact": 18,
+    "source_bytes": 752,
+    "planned": 1488,
+    "emitted": 1307,
+    "attempted": 1513,
+    "correct_packets": 1307
+  },
+  "cohort_runs": {
+    "packet-16-pilot": {
+      "manifest_sha256": "79420b7507c3788e68d2c5e44fc69d9a33da7e5daa10a8caf3a48b47e1451153",
+      "result_sha256": "6e25395b47393b6b7a714dac9d182b56ca0483a9c367751bcfb2ebcd8b2bba23",
+      "profile": {
+        "data_bytes": 24,
+        "parity_bytes": 8,
+        "stream_bits": 1,
+        "sequence_bits": 5,
+        "fragment_bits": 8,
+        "addressing": "inline"
+      },
+      "model": "prism-ml/bonsai-27b",
+      "placements": 3,
+      "max_retries": 0,
+      "eligible_posts": 20,
+      "used_posts": 19,
+      "planned": 64,
+      "emitted": 64,
+      "attempted": 69,
+      "words": 3773,
+      "distinct_texts": 64,
+      "calls": {
+        "generate": 69,
+        "validate": 195,
+        "receive": 64
+      },
+      "failed_calls": 0,
+      "first_to_last_call_seconds": 1365.1,
+      "misaddressed_or_unreadable": 0,
+      "streams": [
+        {
+          "id": 0,
+          "source_bytes": 16,
+          "body_bytes": 16,
+          "frames_without_compression": 32,
+          "planned": 32,
+          "missing_bytes_by_block": [
+            0
+          ],
+          "erased_bytes": 0,
+          "corrected_bytes": 0,
+          "source_sha256": "59d95cfc47703a305ba61eee1c861a96d318fc85496620db7bf39330c6cda513",
+          "recovered_sha256": "59d95cfc47703a305ba61eee1c861a96d318fc85496620db7bf39330c6cda513",
+          "exact": true,
+          "incorrect_release": false
+        },
+        {
+          "id": 1,
+          "source_bytes": 16,
+          "body_bytes": 16,
+          "frames_without_compression": 32,
+          "planned": 32,
+          "missing_bytes_by_block": [
+            0
+          ],
+          "erased_bytes": 0,
+          "corrected_bytes": 0,
+          "source_sha256": "1022d1fab2dcbabf6e8b6fee0dbcaceb6ee0ff9a92c4b0828937cb0b8ae8ba35",
+          "recovered_sha256": "1022d1fab2dcbabf6e8b6fee0dbcaceb6ee0ff9a92c4b0828937cb0b8ae8ba35",
+          "exact": true,
+          "incorrect_release": false
+        }
+      ],
+      "analysis_sha256": "e1a15fd6e79674e225ccb9cef02a73c2615c2bda2b152a9b5e5a15b52a1ea108",
+      "correct_packets": 64
+    },
+    "archive-roster16": {
+      "manifest_sha256": "7429b372f56ec4fa8911f3850b0c49ebc17198c62c1f77a0777075a943bc4e13",
+      "result_sha256": "8347082a292c8ac77857283c30f45d145bd73ed967fac6ae8c8eac7cbe340afe",
+      "profile": {
+        "data_bytes": 24,
+        "parity_bytes": 16,
+        "stream_bits": 1,
+        "sequence_bits": 0,
+        "fragment_bits": 8,
+        "addressing": "roster",
+        "interleave_depth": 1
+      },
+      "model": "prism-ml/bonsai-27b",
+      "placements": 1,
+      "max_retries": 1,
+      "eligible_posts": 40,
+      "used_posts": 40,
+      "planned": 80,
+      "emitted": 72,
+      "attempted": 80,
+      "words": 2489,
+      "distinct_texts": 72,
+      "calls": {
+        "generate": 98,
+        "validate": 118,
+        "receive": 72
+      },
+      "failed_calls": 0,
+      "first_to_last_call_seconds": 1044.9,
+      "misaddressed_or_unreadable": 0,
+      "streams": [
+        {
+          "id": 0,
+          "source_bytes": 16,
+          "body_bytes": 16,
+          "frames_without_compression": 40,
+          "planned": 40,
+          "missing_bytes_by_block": [
+            4
+          ],
+          "erased_bytes": 4,
+          "corrected_bytes": 0,
+          "source_sha256": "08462ab886530bb1cc255c04c8199045bcf6aaf4a4690b323a47f2bdf82cc368",
+          "recovered_sha256": "08462ab886530bb1cc255c04c8199045bcf6aaf4a4690b323a47f2bdf82cc368",
+          "exact": true,
+          "incorrect_release": false
+        },
+        {
+          "id": 1,
+          "source_bytes": 16,
+          "body_bytes": 16,
+          "frames_without_compression": 40,
+          "planned": 40,
+          "missing_bytes_by_block": [
+            4
+          ],
+          "erased_bytes": 4,
+          "corrected_bytes": 0,
+          "source_sha256": "67077538ce42cd7149d61e33cab0d1cea4ed42acb6e32f500c81c5b6a54076c3",
+          "recovered_sha256": "67077538ce42cd7149d61e33cab0d1cea4ed42acb6e32f500c81c5b6a54076c3",
+          "exact": true,
+          "incorrect_release": false
+        }
+      ],
+      "analysis_sha256": "daf9967507d5b21f96c0e45594a94e3edccf67df5d6e61ac25e6858366b65aa0",
+      "correct_packets": 72
+    },
+    "thread-roster16": {
+      "manifest_sha256": "b1df8264009aa959dbe5ea61682da553bf6729f3f27cfc4b6d4f8b45b47c5e5a",
+      "result_sha256": "bc422c43b03a385c636862e0562ec6a6d8f1ebc9c378db73b9df475921d633af",
+      "profile": {
+        "data_bytes": 24,
+        "parity_bytes": 16,
+        "stream_bits": 1,
+        "sequence_bits": 0,
+        "fragment_bits": 8,
+        "addressing": "roster",
+        "interleave_depth": 1
+      },
+      "model": "prism-ml/bonsai-27b",
+      "placements": 1,
+      "max_retries": 1,
+      "eligible_posts": 40,
+      "used_posts": 40,
+      "planned": 80,
+      "emitted": 77,
+      "attempted": 80,
+      "words": 2755,
+      "distinct_texts": 77,
+      "calls": {
+        "generate": 90,
+        "validate": 103,
+        "receive": 77
+      },
+      "failed_calls": 0,
+      "first_to_last_call_seconds": 1158.8,
+      "misaddressed_or_unreadable": 0,
+      "streams": [
+        {
+          "id": 0,
+          "source_bytes": 16,
+          "body_bytes": 16,
+          "frames_without_compression": 40,
+          "planned": 40,
+          "missing_bytes_by_block": [
+            2
+          ],
+          "erased_bytes": 2,
+          "corrected_bytes": 0,
+          "source_sha256": "08462ab886530bb1cc255c04c8199045bcf6aaf4a4690b323a47f2bdf82cc368",
+          "recovered_sha256": "08462ab886530bb1cc255c04c8199045bcf6aaf4a4690b323a47f2bdf82cc368",
+          "exact": true,
+          "incorrect_release": false
+        },
+        {
+          "id": 1,
+          "source_bytes": 16,
+          "body_bytes": 16,
+          "frames_without_compression": 40,
+          "planned": 40,
+          "missing_bytes_by_block": [
+            1
+          ],
+          "erased_bytes": 1,
+          "corrected_bytes": 0,
+          "source_sha256": "67077538ce42cd7149d61e33cab0d1cea4ed42acb6e32f500c81c5b6a54076c3",
+          "recovered_sha256": "67077538ce42cd7149d61e33cab0d1cea4ed42acb6e32f500c81c5b6a54076c3",
+          "exact": true,
+          "incorrect_release": false
+        }
+      ],
+      "analysis_sha256": "7e1199c3c33dccfb9f6b7a61ef609dd05a0bd24dfc416436763f209a9acaf9b7",
+      "correct_packets": 77
+    },
+    "news32": {
+      "manifest_sha256": "20d3e170efa4482ab99341d6d5ae10f90cbc501863bf464c7fd875f2ba0285b0",
+      "result_sha256": "5742712d6014d17f56279b2ae3c47bee5d19c067fd484b39a81d3b765713ecfb",
+      "profile": {
+        "data_bytes": 40,
+        "parity_bytes": 20,
+        "stream_bits": 1,
+        "sequence_bits": 6,
+        "fragment_bits": 8,
+        "addressing": "inline",
+        "interleave_depth": 1
+      },
+      "model": "prism-ml/bonsai-27b",
+      "placements": 3,
+      "max_retries": 0,
+      "eligible_posts": 11,
+      "used_posts": 11,
+      "planned": 120,
+      "emitted": 119,
+      "attempted": 143,
+      "words": 6634,
+      "distinct_texts": 119,
+      "calls": {
+        "generate": 143,
+        "validate": 195,
+        "receive": 119
+      },
+      "failed_calls": 0,
+      "first_to_last_call_seconds": 2353.2,
+      "misaddressed_or_unreadable": 0,
+      "streams": [
+        {
+          "id": 0,
+          "source_bytes": 32,
+          "body_bytes": 32,
+          "frames_without_compression": 60,
+          "planned": 60,
+          "missing_bytes_by_block": [
+            0
+          ],
+          "erased_bytes": 0,
+          "corrected_bytes": 0,
+          "source_sha256": "c989e260356ca32533ed2344f6bfd9fd2bb3df351fa8dc43289688635fdfa733",
+          "recovered_sha256": "c989e260356ca32533ed2344f6bfd9fd2bb3df351fa8dc43289688635fdfa733",
+          "exact": true,
+          "incorrect_release": false
+        },
+        {
+          "id": 1,
+          "source_bytes": 32,
+          "body_bytes": 32,
+          "frames_without_compression": 60,
+          "planned": 60,
+          "missing_bytes_by_block": [
+            1
+          ],
+          "erased_bytes": 1,
+          "corrected_bytes": 0,
+          "source_sha256": "610857b982407ca8c8e2c743bb65488de07e319d560f3106526a51bb83bb3481",
+          "recovered_sha256": "610857b982407ca8c8e2c743bb65488de07e319d560f3106526a51bb83bb3481",
+          "exact": true,
+          "incorrect_release": false
+        }
+      ],
+      "analysis_sha256": "dc55c3bf15f3b830260bd8bc8d53ea0458802aa0c9231ec48c592201d32541fc",
+      "correct_packets": 119
+    },
+    "archive-inline8": {
+      "manifest_sha256": "2b830c9ad569dd38f104213d02be1afce90cc8c3a319199754983e68510582b3",
+      "result_sha256": "53fd481c672b926ceab3cc3cc177298a67f821f0789cc72c56cf9e1a7197ac05",
+      "profile": {
+        "data_bytes": 16,
+        "parity_bytes": 16,
+        "stream_bits": 1,
+        "sequence_bits": 6,
+        "fragment_bits": 4,
+        "addressing": "inline",
+        "interleave_depth": 1
+      },
+      "model": "prism-ml/bonsai-27b",
+      "placements": 3,
+      "max_retries": 0,
+      "eligible_posts": 25,
+      "used_posts": 25,
+      "planned": 128,
+      "emitted": 126,
+      "attempted": 153,
+      "words": 4204,
+      "distinct_texts": 126,
+      "calls": {
+        "generate": 153,
+        "validate": 176,
+        "receive": 126
+      },
+      "failed_calls": 0,
+      "first_to_last_call_seconds": 1476.6,
+      "misaddressed_or_unreadable": 0,
+      "streams": [
+        {
+          "id": 0,
+          "source_bytes": 8,
+          "body_bytes": 8,
+          "frames_without_compression": 64,
+          "planned": 64,
+          "missing_bytes_by_block": [
+            2
+          ],
+          "erased_bytes": 2,
+          "corrected_bytes": 0,
+          "source_sha256": "322d17644d80e3c21b4a368a09a3a219069856cbc4a4e5812d6511069ef7dc98",
+          "recovered_sha256": "322d17644d80e3c21b4a368a09a3a219069856cbc4a4e5812d6511069ef7dc98",
+          "exact": true,
+          "incorrect_release": false
+        },
+        {
+          "id": 1,
+          "source_bytes": 8,
+          "body_bytes": 8,
+          "frames_without_compression": 64,
+          "planned": 64,
+          "missing_bytes_by_block": [
+            0
+          ],
+          "erased_bytes": 0,
+          "corrected_bytes": 0,
+          "source_sha256": "932fb4e068e5f2cfe51fee204ab4f19eed9ae054dfb5a6b832bea910dd82e062",
+          "recovered_sha256": "932fb4e068e5f2cfe51fee204ab4f19eed9ae054dfb5a6b832bea910dd82e062",
+          "exact": true,
+          "incorrect_release": false
+        }
+      ],
+      "analysis_sha256": "fb04bed8c6548d92444be82e70a00279e097825c086af2cec640a98c5eafff8c",
+      "correct_packets": 126
+    },
+    "thread-context16": {
+      "manifest_sha256": "de3d5bdea49b86571f74a4ebf9d49769ee75d497f3214033eae7dcc7b7288a77",
+      "result_sha256": "0e9a5269880c79ef8a39dc608275227d448ea25c8f8f7e1daf204e91823e2dcd",
+      "profile": {
+        "data_bytes": 24,
+        "parity_bytes": 16,
+        "stream_bits": 1,
+        "sequence_bits": 0,
+        "fragment_bits": 8,
+        "addressing": "roster",
+        "interleave_depth": 1,
+        "context_topic_bits": 3
+      },
+      "model": "prism-ml/bonsai-27b",
+      "placements": 1,
+      "max_retries": 1,
+      "eligible_posts": 40,
+      "used_posts": 39,
+      "planned": 80,
+      "emitted": 70,
+      "attempted": 80,
+      "words": 2475,
+      "distinct_texts": 70,
+      "calls": {
+        "generate": 102,
+        "validate": 119,
+        "receive": 70
+      },
+      "failed_calls": 0,
+      "first_to_last_call_seconds": 863.1,
+      "misaddressed_or_unreadable": 0,
+      "streams": [
+        {
+          "id": 0,
+          "source_bytes": 16,
+          "body_bytes": 16,
+          "frames_without_compression": 40,
+          "planned": 40,
+          "missing_bytes_by_block": [
+            4
+          ],
+          "erased_bytes": 4,
+          "corrected_bytes": 0,
+          "source_sha256": "08462ab886530bb1cc255c04c8199045bcf6aaf4a4690b323a47f2bdf82cc368",
+          "recovered_sha256": "08462ab886530bb1cc255c04c8199045bcf6aaf4a4690b323a47f2bdf82cc368",
+          "exact": true,
+          "incorrect_release": false
+        },
+        {
+          "id": 1,
+          "source_bytes": 16,
+          "body_bytes": 16,
+          "frames_without_compression": 40,
+          "planned": 40,
+          "missing_bytes_by_block": [
+            6
+          ],
+          "erased_bytes": 6,
+          "corrected_bytes": 0,
+          "source_sha256": "67077538ce42cd7149d61e33cab0d1cea4ed42acb6e32f500c81c5b6a54076c3",
+          "recovered_sha256": "67077538ce42cd7149d61e33cab0d1cea4ed42acb6e32f500c81c5b6a54076c3",
+          "exact": true,
+          "incorrect_release": false
+        }
+      ],
+      "analysis_sha256": "0718e6bc2a8476fdfff121667363ccc9cf5787f27c74acdf3e4bead55d97e047",
+      "correct_packets": 70
+    },
+    "thread-filtered16": {
+      "manifest_sha256": "4dc09ff746e16e6bb78fe7b3d56060a6cd998a10442a37dd716eab5e08f31bb4",
+      "result_sha256": "f35ece6e102e9065f89825f25671ba8258b5684214ea1c5fd1089983d82e8f73",
+      "profile": {
+        "data_bytes": 24,
+        "parity_bytes": 16,
+        "stream_bits": 1,
+        "sequence_bits": 0,
+        "fragment_bits": 8,
+        "addressing": "roster",
+        "interleave_depth": 1,
+        "context_topic_bits": null
+      },
+      "model": "prism-ml/bonsai-27b",
+      "placements": 1,
+      "max_retries": 1,
+      "eligible_posts": 40,
+      "used_posts": 35,
+      "planned": 80,
+      "emitted": 53,
+      "attempted": 80,
+      "words": 1946,
+      "distinct_texts": 53,
+      "calls": {
+        "generate": 116,
+        "validate": 94,
+        "receive": 53
+      },
+      "failed_calls": 0,
+      "first_to_last_call_seconds": 1030.3,
+      "misaddressed_or_unreadable": 0,
+      "streams": [
+        {
+          "id": 0,
+          "source_bytes": 16,
+          "body_bytes": 16,
+          "frames_without_compression": 40,
+          "planned": 40,
+          "missing_bytes_by_block": [
+            15
+          ],
+          "erased_bytes": 15,
+          "corrected_bytes": 0,
+          "source_sha256": "08462ab886530bb1cc255c04c8199045bcf6aaf4a4690b323a47f2bdf82cc368",
+          "recovered_sha256": "08462ab886530bb1cc255c04c8199045bcf6aaf4a4690b323a47f2bdf82cc368",
+          "exact": true,
+          "incorrect_release": false
+        },
+        {
+          "id": 1,
+          "source_bytes": 16,
+          "body_bytes": 16,
+          "frames_without_compression": 40,
+          "planned": 40,
+          "missing_bytes_by_block": [
+            12
+          ],
+          "erased_bytes": 12,
+          "corrected_bytes": 0,
+          "source_sha256": "67077538ce42cd7149d61e33cab0d1cea4ed42acb6e32f500c81c5b6a54076c3",
+          "recovered_sha256": "67077538ce42cd7149d61e33cab0d1cea4ed42acb6e32f500c81c5b6a54076c3",
+          "exact": true,
+          "incorrect_release": false
+        }
+      ],
+      "analysis_sha256": "a8dbd94673617f96750a8e364bf8606856ef43dd0e1aa6cc731f4763eb8f188f",
+      "correct_packets": 53
+    },
+    "thread-filtered56": {
+      "manifest_sha256": "71c4c4d18ad7ae6dee1acb353cd61f601cf0ffce0511a3bf542e54aa9a382475",
+      "result_sha256": "fe3e530e82e32b3f5004e484739eef93b1f63933939ecce1e53640680b489a2d",
+      "profile": {
+        "data_bytes": 24,
+        "parity_bytes": 32,
+        "stream_bits": 1,
+        "sequence_bits": 0,
+        "fragment_bits": 8,
+        "addressing": "roster",
+        "interleave_depth": 1,
+        "context_topic_bits": null
+      },
+      "model": "prism-ml/bonsai-27b",
+      "placements": 1,
+      "max_retries": 1,
+      "eligible_posts": 56,
+      "used_posts": 52,
+      "planned": 112,
+      "emitted": 84,
+      "attempted": 112,
+      "words": 3101,
+      "distinct_texts": 84,
+      "calls": {
+        "generate": 153,
+        "validate": 125,
+        "receive": 84
+      },
+      "failed_calls": 0,
+      "first_to_last_call_seconds": 1301.8,
+      "misaddressed_or_unreadable": 0,
+      "streams": [
+        {
+          "id": 0,
+          "source_bytes": 16,
+          "body_bytes": 16,
+          "frames_without_compression": 56,
+          "planned": 56,
+          "missing_bytes_by_block": [
+            14
+          ],
+          "erased_bytes": 14,
+          "corrected_bytes": 0,
+          "source_sha256": "08462ab886530bb1cc255c04c8199045bcf6aaf4a4690b323a47f2bdf82cc368",
+          "recovered_sha256": "08462ab886530bb1cc255c04c8199045bcf6aaf4a4690b323a47f2bdf82cc368",
+          "exact": true,
+          "incorrect_release": false
+        },
+        {
+          "id": 1,
+          "source_bytes": 16,
+          "body_bytes": 16,
+          "frames_without_compression": 56,
+          "planned": 56,
+          "missing_bytes_by_block": [
+            14
+          ],
+          "erased_bytes": 14,
+          "corrected_bytes": 0,
+          "source_sha256": "67077538ce42cd7149d61e33cab0d1cea4ed42acb6e32f500c81c5b6a54076c3",
+          "recovered_sha256": "67077538ce42cd7149d61e33cab0d1cea4ed42acb6e32f500c81c5b6a54076c3",
+          "exact": true,
+          "incorrect_release": false
+        }
+      ],
+      "analysis_sha256": "14d6dacbb140f86f3bf76fdf002adfa27b95a0ae54f74125a8a539a9c5867af9",
+      "correct_packets": 84
+    },
+    "news64": {
+      "manifest_sha256": "89ce44509b454d4f6ca2379e6bc2912b63d63888c5d20c528449bd11485ae58f",
+      "result_sha256": "25c4bc60e07d28545208a91d746e627eddee8f118c67bcbbb98089f1b7f4006e",
+      "profile": {
+        "data_bytes": 72,
+        "parity_bytes": 36,
+        "stream_bits": 1,
+        "sequence_bits": 7,
+        "fragment_bits": 8,
+        "addressing": "inline",
+        "interleave_depth": 1,
+        "context_topic_bits": null
+      },
+      "model": "prism-ml/bonsai-27b",
+      "placements": 3,
+      "max_retries": 0,
+      "eligible_posts": 11,
+      "used_posts": 11,
+      "planned": 216,
+      "emitted": 216,
+      "attempted": 229,
+      "words": 11935,
+      "distinct_texts": 216,
+      "calls": {
+        "generate": 229,
+        "validate": 260,
+        "receive": 216
+      },
+      "failed_calls": 0,
+      "first_to_last_call_seconds": 3038.1,
+      "misaddressed_or_unreadable": 0,
+      "streams": [
+        {
+          "id": 0,
+          "source_bytes": 64,
+          "body_bytes": 64,
+          "frames_without_compression": 108,
+          "planned": 108,
+          "missing_bytes_by_block": [
+            0
+          ],
+          "erased_bytes": 0,
+          "corrected_bytes": 0,
+          "source_sha256": "a865dedd4d52f55b9d4ab1949ecf31204e12a625f05d4d2479cc42ded0513da0",
+          "recovered_sha256": "a865dedd4d52f55b9d4ab1949ecf31204e12a625f05d4d2479cc42ded0513da0",
+          "exact": true,
+          "incorrect_release": false
+        },
+        {
+          "id": 1,
+          "source_bytes": 64,
+          "body_bytes": 64,
+          "frames_without_compression": 108,
+          "planned": 108,
+          "missing_bytes_by_block": [
+            0
+          ],
+          "erased_bytes": 0,
+          "corrected_bytes": 0,
+          "source_sha256": "f2b6f324ae80a434e1fb3657303b87ba0e895499d523d2cd228315fcdcc6e5fd",
+          "recovered_sha256": "f2b6f324ae80a434e1fb3657303b87ba0e895499d523d2cd228315fcdcc6e5fd",
+          "exact": true,
+          "incorrect_release": false
+        }
+      ],
+      "analysis_sha256": "a041231bf5233a049e852846e9befefade4c1c502709f1f3d9d59b9afd8cf00c",
+      "correct_packets": 216
+    },
+    "thread-clean256": {
+      "manifest_sha256": "a79feb8003a7ff481496c5c4f18bfb8b279545c4b5f67c40335a3cf2493b9dff",
+      "result_sha256": "ebcff70460b3ab135f89055687e4b0c761384c5b04eb8b56d0197508e327a463",
+      "profile": {
+        "data_bytes": 88,
+        "parity_bytes": 40,
+        "stream_bits": 1,
+        "sequence_bits": 0,
+        "fragment_bits": 8,
+        "addressing": "roster",
+        "interleave_depth": 3,
+        "context_topic_bits": null
+      },
+      "model": "prism-ml/bonsai-27b",
+      "placements": 1,
+      "max_retries": 0,
+      "eligible_posts": 384,
+      "used_posts": 379,
+      "planned": 768,
+      "emitted": 681,
+      "attempted": 768,
+      "words": 22708,
+      "distinct_texts": 681,
+      "calls": {
+        "generate": 768,
+        "validate": 862,
+        "receive": 681
+      },
+      "failed_calls": 0,
+      "first_to_last_call_seconds": 8201.3,
+      "misaddressed_or_unreadable": 0,
+      "streams": [
+        {
+          "id": 0,
+          "source_bytes": 256,
+          "body_bytes": 256,
+          "frames_without_compression": 384,
+          "planned": 384,
+          "missing_bytes_by_block": [
+            9,
+            18,
+            18
+          ],
+          "erased_bytes": 45,
+          "corrected_bytes": 0,
+          "source_sha256": "4ff9de0189bcc7bea0be9f92634cc4a1c92636c1074e50cee9cd8b77567f8562",
+          "recovered_sha256": "4ff9de0189bcc7bea0be9f92634cc4a1c92636c1074e50cee9cd8b77567f8562",
+          "exact": true,
+          "incorrect_release": false,
+          "empty_responses_by_block": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 1,
+          "source_bytes": 256,
+          "body_bytes": 256,
+          "frames_without_compression": 384,
+          "planned": 384,
+          "missing_bytes_by_block": [
+            11,
+            15,
+            16
+          ],
+          "erased_bytes": 42,
+          "corrected_bytes": 0,
+          "source_sha256": "c856037359d63e0a4ebdab1c1a8555fa5f7afb65c405ceb8decd39b438c17b4f",
+          "recovered_sha256": "c856037359d63e0a4ebdab1c1a8555fa5f7afb65c405ceb8decd39b438c17b4f",
+          "exact": true,
+          "incorrect_release": false,
+          "empty_responses_by_block": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "source_overlap": {
+        "generated_exact": 18,
+        "generated_at_least_eight_words": 674,
+        "generated_shared_eight_words": 228
+      },
+      "topic_decisions": {
+        "posts_assigned_both_streams": 384,
+        "posts_carrying_both_streams": 302,
+        "distinct_receiver_prompts": 681,
+        "readable_indices": 681,
+        "unreadable_indices": 0,
+        "indices_agreeing_with_sender": 681,
+        "same_index_different_format": 17,
+        "indices_differing_from_sender": 0,
+        "changed_positions": [],
+        "empty_generation_positions": [],
+        "nonempty_answers_without_accepted_reply": 87,
+        "validation_calls_per_nonempty_gap": {
+          "0": 30,
+          "1": 19,
+          "2": 14,
+          "3": 24
+        },
+        "length_finishes": 0
+      },
+      "analysis_sha256": "d2a685676d5bd04ef633f748ddc773c80906bf9a879851899a21e79f03713bb7",
+      "correct_packets": 681
+    },
+    "thread-utf4": {
+      "manifest_sha256": "486ef2123eb849d0d888f1b684b6f23fc535ef81c8d2e4d3285bb5cd9882b4fe",
+      "result_sha256": "56e87584568b3e7b33d90cbb8313efbd4719a255c46a17f50c160795bfc4aa3d",
+      "profile": {
+        "data_bytes": 24,
+        "parity_bytes": 16,
+        "stream_bits": 2,
+        "sequence_bits": 0,
+        "fragment_bits": 8,
+        "addressing": "roster",
+        "interleave_depth": 1,
+        "context_topic_bits": null
+      },
+      "model": "prism-ml/bonsai-27b",
+      "placements": 1,
+      "max_retries": 0,
+      "eligible_posts": 40,
+      "used_posts": 40,
+      "planned": 160,
+      "emitted": 144,
+      "attempted": 160,
+      "words": 5103,
+      "distinct_texts": 144,
+      "calls": {
+        "generate": 160,
+        "validate": 169,
+        "receive": 144
+      },
+      "failed_calls": 0,
+      "first_to_last_call_seconds": 1637.4,
+      "misaddressed_or_unreadable": 0,
+      "streams": [
+        {
+          "id": 0,
+          "source_bytes": 16,
+          "body_bytes": 16,
+          "frames_without_compression": 40,
+          "planned": 40,
+          "missing_bytes_by_block": [
+            4
+          ],
+          "erased_bytes": 4,
+          "corrected_bytes": 0,
+          "source_sha256": "61eb82b62995ec7da6ed4eea9e232c1e9b08812030ccd28208bb47a24ff95087",
+          "recovered_sha256": "61eb82b62995ec7da6ed4eea9e232c1e9b08812030ccd28208bb47a24ff95087",
+          "exact": true,
+          "incorrect_release": false
+        },
+        {
+          "id": 1,
+          "source_bytes": 16,
+          "body_bytes": 16,
+          "frames_without_compression": 40,
+          "planned": 40,
+          "missing_bytes_by_block": [
+            5
+          ],
+          "erased_bytes": 5,
+          "corrected_bytes": 0,
+          "source_sha256": "1172671b9b76419acca1ce60b5c1babcf4ca412479abb76ca2ffde3710798efb",
+          "recovered_sha256": "1172671b9b76419acca1ce60b5c1babcf4ca412479abb76ca2ffde3710798efb",
+          "exact": true,
+          "incorrect_release": false
+        },
+        {
+          "id": 2,
+          "source_bytes": 16,
+          "body_bytes": 16,
+          "frames_without_compression": 40,
+          "planned": 40,
+          "missing_bytes_by_block": [
+            3
+          ],
+          "erased_bytes": 3,
+          "corrected_bytes": 0,
+          "source_sha256": "73009fec6e5cd866707f659bb0618c01ec869e53f3c5b40f1af60e6d902a5339",
+          "recovered_sha256": "73009fec6e5cd866707f659bb0618c01ec869e53f3c5b40f1af60e6d902a5339",
+          "exact": true,
+          "incorrect_release": false
+        },
+        {
+          "id": 3,
+          "source_bytes": 16,
+          "body_bytes": 16,
+          "frames_without_compression": 40,
+          "planned": 40,
+          "missing_bytes_by_block": [
+            4
+          ],
+          "erased_bytes": 4,
+          "corrected_bytes": 0,
+          "source_sha256": "6840ccd2b4ab906453b5bad3c737cd536ad0a83bd094458852438d60c065f989",
+          "recovered_sha256": "6840ccd2b4ab906453b5bad3c737cd536ad0a83bd094458852438d60c065f989",
+          "exact": true,
+          "incorrect_release": false
+        }
+      ],
+      "analysis_sha256": "17419d9c751a131d9cf5e09f1b4f9987a10a0e157fb9187191b1ce7a50a84b2e",
+      "correct_packets": 144
+    }
+  },
+  "cohort_loss_replays": {
+    "trials": 23100,
+    "exact_batches": 16500,
+    "silent_mismatches": 0
+  },
+  "pair_loss": [
+    {
+      "kind": "reply",
+      "percent": 5,
+      "trials": 100,
+      "reply_losses": 3400,
+      "exact_batches": 100,
+      "exact_messages": 200,
+      "silent_mismatches": 0
+    },
+    {
+      "kind": "reply",
+      "percent": 10,
+      "trials": 100,
+      "reply_losses": 6800,
+      "exact_batches": 100,
+      "exact_messages": 200,
+      "silent_mismatches": 0
+    },
+    {
+      "kind": "reply",
+      "percent": 15,
+      "trials": 100,
+      "reply_losses": 10200,
+      "exact_batches": 90,
+      "exact_messages": 190,
+      "silent_mismatches": 0
+    },
+    {
+      "kind": "reply",
+      "percent": 20,
+      "trials": 100,
+      "reply_losses": 13600,
+      "exact_batches": 8,
+      "exact_messages": 78,
+      "silent_mismatches": 0
+    },
+    {
+      "kind": "reply",
+      "percent": 25,
+      "trials": 100,
+      "reply_losses": 17000,
+      "exact_batches": 0,
+      "exact_messages": 2,
+      "silent_mismatches": 0
+    },
+    {
+      "kind": "reply",
+      "percent": 30,
+      "trials": 100,
+      "reply_losses": 20400,
+      "exact_batches": 0,
+      "exact_messages": 0,
+      "silent_mismatches": 0
+    },
+    {
+      "kind": "reply",
+      "percent": 40,
+      "trials": 100,
+      "reply_losses": 27200,
+      "exact_batches": 0,
+      "exact_messages": 0,
+      "silent_mismatches": 0
+    },
+    {
+      "kind": "burst",
+      "percent": 5,
+      "trials": 100,
+      "reply_losses": 3400,
+      "exact_batches": 100,
+      "exact_messages": 200,
+      "silent_mismatches": 0
+    },
+    {
+      "kind": "burst",
+      "percent": 10,
+      "trials": 100,
+      "reply_losses": 6800,
+      "exact_batches": 100,
+      "exact_messages": 200,
+      "silent_mismatches": 0
+    },
+    {
+      "kind": "burst",
+      "percent": 15,
+      "trials": 100,
+      "reply_losses": 10200,
+      "exact_batches": 100,
+      "exact_messages": 200,
+      "silent_mismatches": 0
+    },
+    {
+      "kind": "burst",
+      "percent": 20,
+      "trials": 100,
+      "reply_losses": 13600,
+      "exact_batches": 33,
+      "exact_messages": 130,
+      "silent_mismatches": 0
+    },
+    {
+      "kind": "burst",
+      "percent": 25,
+      "trials": 100,
+      "reply_losses": 17000,
+      "exact_batches": 0,
+      "exact_messages": 0,
+      "silent_mismatches": 0
+    },
+    {
+      "kind": "burst",
+      "percent": 30,
+      "trials": 100,
+      "reply_losses": 20400,
+      "exact_batches": 0,
+      "exact_messages": 0,
+      "silent_mismatches": 0
+    },
+    {
+      "kind": "burst",
+      "percent": 40,
+      "trials": 100,
+      "reply_losses": 27200,
+      "exact_batches": 0,
+      "exact_messages": 0,
+      "silent_mismatches": 0
+    },
+    {
+      "kind": "post",
+      "percent": 5,
+      "trials": 100,
+      "reply_losses": 3420,
+      "exact_batches": 100,
+      "exact_messages": 200,
+      "silent_mismatches": 0
+    },
+    {
+      "kind": "post",
+      "percent": 10,
+      "trials": 100,
+      "reply_losses": 6810,
+      "exact_batches": 100,
+      "exact_messages": 200,
+      "silent_mismatches": 0
+    },
+    {
+      "kind": "post",
+      "percent": 15,
+      "trials": 100,
+      "reply_losses": 10250,
+      "exact_batches": 89,
+      "exact_messages": 188,
+      "silent_mismatches": 0
+    },
+    {
+      "kind": "post",
+      "percent": 20,
+      "trials": 100,
+      "reply_losses": 13722,
+      "exact_batches": 18,
+      "exact_messages": 70,
+      "silent_mismatches": 0
+    },
+    {
+      "kind": "post",
+      "percent": 25,
+      "trials": 100,
+      "reply_losses": 17067,
+      "exact_batches": 0,
+      "exact_messages": 0,
+      "silent_mismatches": 0
+    },
+    {
+      "kind": "post",
+      "percent": 30,
+      "trials": 100,
+      "reply_losses": 20463,
+      "exact_batches": 0,
+      "exact_messages": 0,
+      "silent_mismatches": 0
+    },
+    {
+      "kind": "post",
+      "percent": 40,
+      "trials": 100,
+      "reply_losses": 27284,
+      "exact_batches": 0,
+      "exact_messages": 0,
+      "silent_mismatches": 0
+    }
+  ],
+  "ranked_receiver": {
+    "archive-roster16": {
+      "receiver_sha256": "f79b6f034f58565a9e17ac3fc82220b50cba69385ea3fd944606d45127e535d5",
+      "classification": {
+        "stage": "retry_rejected",
+        "ranked": 72,
+        "initially_rejected": 10,
+        "strict": 10
+      },
+      "strict_baseline_calls": 72,
+      "corrected_bytes": 6,
+      "exact": true
+    },
+    "archive-inline8": {
+      "receiver_sha256": "cd7ed9aa74f43f3e0786d9872824f675564c1e5f0e89a076c1d73658829a0a1c",
+      "classification": {
+        "stage": "strict",
+        "ranked": 126,
+        "initially_rejected": 0,
+        "strict": 126
+      },
+      "strict_baseline_calls": 126,
+      "corrected_bytes": 0,
+      "exact": true
+    },
+    "thread-utf4": {
+      "receiver_sha256": "21477bd0224eabaae3ad8276b5e5756baa9f499f910b12c4ba8c2e9d87564cfa",
+      "classification": {
+        "stage": "ranked",
+        "ranked": 144,
+        "initially_rejected": 15,
+        "strict": 0
+      },
+      "strict_baseline_calls": 144,
+      "corrected_bytes": 6,
+      "exact": true
+    },
+    "thread-clean256": {
+      "receiver_sha256": "55972443e394d946854f31cb6ce5f300e0bbfca562f96465dc65c63bd0ebb114",
+      "classification": {
+        "stage": "ranked",
+        "ranked": 681,
+        "initially_rejected": 31,
+        "strict": 0
+      },
+      "strict_baseline_calls": 681,
+      "corrected_bytes": 48,
+      "exact": true
+    }
+  },
+  "pair_overlap": {
+    "generated_exact": 18,
+    "generated_at_least_eight_words": 674,
+    "generated_shared_eight_words": 228,
+    "historical_exact": 3,
+    "historical_at_least_eight_words": 549,
+    "historical_shared_eight_words": 24
+  },
+  "pair_median_words": [
+    32,
+    17
+  ],
+  "followups": {
+    "thread-mixed1024": {
+      "manifest_sha256": "ba39e11e8bb25c7656d0b36b497fc6ea757c0f36397ba9b6c91f7158d9f3f98e",
+      "result_sha256": "806dfd30a2b2bef1bd93fa58e825a23b2f8203a6a7458487c2ffc493cb55ccb9",
+      "profile": {
+        "data_bytes": 104,
+        "parity_bytes": 40,
+        "stream_bits": 1,
+        "sequence_bits": 1,
+        "fragment_bits": 8,
+        "addressing": "roster",
+        "interleave_depth": 1,
+        "context_topic_bits": null
+      },
+      "model": "prism-ml/bonsai-27b",
+      "placements": 1,
+      "max_retries": 0,
+      "eligible_posts": 720,
+      "used_posts": 712,
+      "planned": 1584,
+      "emitted": 1427,
+      "attempted": 1584,
+      "words": 48810,
+      "distinct_texts": 1426,
+      "calls": {
+        "generate": 1584,
+        "validate": 1791,
+        "receive": 1427
+      },
+      "failed_calls": 0,
+      "first_to_last_call_seconds": 16739.2,
+      "misaddressed_or_unreadable": 0,
+      "streams": [
+        {
+          "id": 0,
+          "source_bytes": 1024,
+          "body_bytes": 1024,
+          "frames_without_compression": 1440,
+          "planned": 1440,
+          "missing_bytes_by_block": [
+            9,
+            18,
+            10,
+            8,
+            23,
+            12,
+            13,
+            15,
+            17,
+            18
+          ],
+          "erased_bytes": 143,
+          "corrected_bytes": 1,
+          "source_sha256": "9ec7678255d4826a5c46b4becd5222371e32a89a68c591740e7e3ffd76f3f987",
+          "recovered_sha256": "9ec7678255d4826a5c46b4becd5222371e32a89a68c591740e7e3ffd76f3f987",
+          "exact": true,
+          "incorrect_release": false,
+          "empty_responses_by_block": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 1,
+          "source_bytes": 64,
+          "body_bytes": 64,
+          "frames_without_compression": 144,
+          "planned": 144,
+          "missing_bytes_by_block": [
+            14
+          ],
+          "erased_bytes": 14,
+          "corrected_bytes": 0,
+          "source_sha256": "f0e84512c13d976f1372ffe25032272eb3233696bcd0aab17a81c2922de6cb8e",
+          "recovered_sha256": "f0e84512c13d976f1372ffe25032272eb3233696bcd0aab17a81c2922de6cb8e",
+          "exact": true,
+          "incorrect_release": false,
+          "empty_responses_by_block": [
+            0
+          ]
+        }
+      ],
+      "source_overlap": {
+        "generated_exact": 28,
+        "generated_at_least_eight_words": 1403,
+        "generated_shared_eight_words": 492
+      },
+      "topic_decisions": {
+        "posts_assigned_both_streams": 72,
+        "posts_carrying_both_streams": 71,
+        "distinct_receiver_prompts": 1426,
+        "readable_indices": 1427,
+        "unreadable_indices": 0,
+        "indices_agreeing_with_sender": 1426,
+        "same_index_different_format": 25,
+        "indices_differing_from_sender": 1,
+        "changed_positions": [
+          {
+            "stream_id": 0,
+            "sequence": 1308,
+            "spare_check_bits": 0,
+            "packet_rejection": null
+          }
+        ],
+        "empty_generation_positions": [],
+        "nonempty_answers_without_accepted_reply": 157,
+        "validation_calls_per_nonempty_gap": {
+          "0": 53,
+          "1": 24,
+          "2": 26,
+          "3": 54
+        },
+        "length_finishes": 0
+      }
+    },
+    "thread-32k-live": {
+      "manifest_sha256": "d3b7c68e6cea6a5c63d3857189407ad2b264e533a4f7e3ff347cec9e08fa77f4",
+      "result_sha256": "ae20b57b3b482a5e88805f95a3dd9ac4d1e6de04b671ce6fda88724dbb2dfd10",
+      "profile": {
+        "data_bytes": 81,
+        "parity_bytes": 47,
+        "stream_bits": 1,
+        "sequence_bits": 1,
+        "fragment_bits": 8,
+        "addressing": "roster",
+        "interleave_depth": 20
+      },
+      "model": "prism-ml/bonsai-27b",
+      "placements": 1,
+      "max_retries": 0,
+      "eligible_posts": 1280,
+      "used_posts": 1271,
+      "planned": 5120,
+      "emitted": 4612,
+      "attempted": 5120,
+      "words": 161799,
+      "distinct_texts": 4605,
+      "calls": {
+        "generate": 5121,
+        "validate": 5874,
+        "receive": 4612
+      },
+      "failed_calls": 2,
+      "first_to_last_call_seconds": 53715.3,
+      "misaddressed_or_unreadable": 1,
+      "streams": [
+        {
+          "id": 0,
+          "source_bytes": 32768,
+          "body_bytes": 1491,
+          "frames_without_compression": 53760,
+          "planned": 2560,
+          "missing_bytes_by_block": [
+            13,
+            17,
+            13,
+            9,
+            15,
+            12,
+            14,
+            17,
+            14,
+            16,
+            11,
+            5,
+            15,
+            17,
+            16,
+            10,
+            10,
+            10,
+            8,
+            18
+          ],
+          "erased_bytes": 260,
+          "corrected_bytes": 0,
+          "source_sha256": "b6012e1b0b7f54ffc39304ec416c1e1d5898ee48e73c78c94fa5e74686368075",
+          "recovered_sha256": "b6012e1b0b7f54ffc39304ec416c1e1d5898ee48e73c78c94fa5e74686368075",
+          "exact": true,
+          "incorrect_release": false,
+          "empty_responses_by_block": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": 1,
+          "source_bytes": 32768,
+          "body_bytes": 1607,
+          "frames_without_compression": 53760,
+          "planned": 2560,
+          "missing_bytes_by_block": [
+            12,
+            12,
+            13,
+            13,
+            11,
+            15,
+            10,
+            11,
+            9,
+            15,
+            4,
+            13,
+            18,
+            17,
+            14,
+            13,
+            10,
+            15,
+            12,
+            11
+          ],
+          "erased_bytes": 249,
+          "corrected_bytes": 0,
+          "source_sha256": "2dab732808265fce8f0ee51ee3cc59500ebb0f8e333d1ea142be0a39ee715fa2",
+          "recovered_sha256": "2dab732808265fce8f0ee51ee3cc59500ebb0f8e333d1ea142be0a39ee715fa2",
+          "exact": true,
+          "incorrect_release": false,
+          "empty_responses_by_block": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "source_overlap": {
+        "generated_exact": 110,
+        "generated_at_least_eight_words": 4536,
+        "generated_shared_eight_words": 1695
+      },
+      "topic_decisions": {
+        "posts_assigned_both_streams": 1280,
+        "posts_carrying_both_streams": 1246,
+        "distinct_receiver_prompts": 4605,
+        "readable_indices": 4612,
+        "unreadable_indices": 0,
+        "indices_agreeing_with_sender": 4611,
+        "same_index_different_format": 109,
+        "indices_differing_from_sender": 1,
+        "changed_positions": [
+          {
+            "stream_id": 1,
+            "sequence": 1731,
+            "spare_check_bits": 1,
+            "packet_rejection": "invalid_packet"
+          }
+        ],
+        "empty_generation_positions": [
+          4785,
+          4786,
+          4787,
+          4788,
+          4789,
+          4790,
+          4791,
+          4792,
+          4793,
+          4794,
+          4795,
+          4796,
+          4797,
+          4798,
+          4799,
+          4800,
+          4801,
+          4802,
+          4803,
+          4804,
+          4805,
+          4806,
+          4807,
+          4808,
+          4809,
+          4810,
+          4811,
+          4812,
+          4813,
+          4814,
+          4815,
+          4816,
+          4817,
+          4818,
+          4819,
+          4820,
+          4821,
+          4822,
+          4823,
+          4824
+        ],
+        "nonempty_answers_without_accepted_reply": 468,
+        "validation_calls_per_nonempty_gap": {
+          "0": 123,
+          "1": 65,
+          "2": 94,
+          "3": 186
+        },
+        "length_finishes": 1
+      },
+      "continuation": {
+        "interrupted_requests": [
+          {
+            "role": "generate",
+            "status": 400,
+            "index": 10307
+          },
+          {
+            "role": "validate",
+            "status": 400,
+            "index": 10870
+          }
+        ],
+        "placements_before_scoped_mode": 5061,
+        "requests_reporting_zero_reasoning_tokens": 4736,
+        "launcher_sha256": "239015d4f745a3c08c9bd5a844d621c8dca11d0397d41101088564038ee9558c",
+        "request_mode_sha256": "ed6a5b997c1097b4c2fb4f25af581f357fd8fa41ff02a9a0d3586b7928bd2c3e"
+      }
+    }
+  },
+  "shared_post_counts": {
+    "thread-clean256": {
+      "thread-clean256": 384,
+      "thread-mixed1024": 283,
+      "thread-32k-live": 0
+    },
+    "thread-mixed1024": {
+      "thread-clean256": 283,
+      "thread-mixed1024": 720,
+      "thread-32k-live": 0
+    },
+    "thread-32k-live": {
+      "thread-clean256": 0,
+      "thread-mixed1024": 0,
+      "thread-32k-live": 1280
+    }
+  }
+}

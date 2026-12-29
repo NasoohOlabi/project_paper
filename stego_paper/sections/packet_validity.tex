@@ -1,0 +1,98 @@
+\subsection{How often do both files arrive intact?}
+\label{sec:packet-validity}
+
+The two readers recovered the same large files from one set of replies. To study repeated delivery at a smaller scale, we sent two short, uncompressed files in each of \TvBatches{} new batches (Section~\ref{sec:packet-sample}). We counted a batch as successful only if both files matched the originals byte for byte. All transfers used the plain payload format on archived conversations.
+
+\subsubsection{Repeated transfers and the cost of a missing half}
+\label{sec:packet-replication}
+
+Bonsai recovered both files in \TvAllBonsaiPairs{} batches (\TvRate). Eight batches yielded a single file and three yielded neither. The overall rate conceals a large difference between archives. All 15 News batches succeeded, compared with four of the 15 JavaHelp batches (Table~\ref{tab:packet-replication}). The 95\% Wilson intervals treat each batch as one trial. They are descriptive because the conversations can share authors or events and the outcome depends on the archive mix.
+
+\PacketReplicationTable
+
+Reading the same replies with Luna gave \TvAllLunaPairs{} complete batches (95\% Wilson interval 14.2--44.4\%). Every file that Luna recovered was also recovered by Bonsai. The two readers selected the same topic for 2,354 of \TvReplies{} replies. Neither released an incorrect file.
+
+Why did Bonsai miss 14 files even though it had checked the drafts? Each eight-byte file and its eight-byte header filled one block of $k=16$ data bytes. With $r=12$ parity bytes and four bits per reply, the sender needed 56 slots per file. Each of the 28 posts supplied two slots per file. The sender filled \TvReplies{} of 3,360 slots in one pass, placing replies on 833 of the \TvPosts{} posts. Generation, checking and fresh reception together required 10,377 local model calls.
+
+One failed file illustrates why reply counts can mislead (Figure~\ref{fig:packet-halves}). The sender accepted 40 replies for this file. Thirty formed 15 complete bytes. Each of the remaining ten replies carried half of a different byte. The receiver needed 16 complete bytes even with perfect topic identification.
+
+\begin{figure}[H]
+\centering\small
+\newcommand{\PacketFullLabel}{\TvFullBytes{} complete bytes}
+\newcommand{\PacketSingleLabel}{\TvSingleBytes{} with one half}
+\newcommand{\PacketEmptyLabel}{\TvEmptyBytes{} empty}
+\input{../common/figures/packet_pairing.tex}
+\caption{A file that fell one byte short. Each box represents a byte and each filled half an accepted reply. The boxes are grouped by how many halves arrived, independent of their original positions.}
+\label{fig:packet-halves}
+\Description{Fifteen of the 28 boxes have both halves filled, ten have one, and three are empty. Only the 15 full boxes count toward recovery.}
+\end{figure}
+
+All 14 missing files were from JavaHelp and fell short at the sender despite having 36 to 43 accepted replies each. Together they lacked 31 complete bytes. Eight needed only one more. Across all 60 files, 449 accepted halves had no partner. When Bonsai read the replies again, one reply yielded no usable topic choice and five packets failed the checks. Four further fragments had wrong values. Three belonged to complete bytes, which the decoder corrected. The fourth lacked its other half.
+
+Two factors explain why a moderate difference in per-slot acceptance produced a sharp gap in batch recovery. First, four-bit framing creates a steep pairing cliff: with 28 encoded bytes (56 halves) and a 16-byte decoding threshold, accepting at least 44 halves (78.6\%) guarantees at least 16 complete bytes regardless of placement, whereas at 42 halves (75.0\%) uniform placement yields 16 complete bytes for 54.3\% of single files and 29.5\% of two-file batches. News averaged 48.6 accepted halves per file (1,459 of 1,680 slots, 86.8\%), safely above the cliff, while JavaHelp averaged 42.3 (1,268 of 1,680, 75.5\%), just below it. Second, both archives used identical prompts, yet JavaHelp triggered roughly three times as many topic-validation mismatches as News (1,169 versus 394 across evaluated candidates). JavaHelp threads had fewer comments (median 3 versus 6) and longer parent chains (median 83 words versus 36), placing 20.8\% of extracted topics inside the parent chain being replied to (versus 13.8\% in News); 53.7\% (475 of 885) of misdecoded JavaHelp validation calls selected a topic from that parent chain. Verbatim sentence extraction also admitted un-anchorable Q\&A fragments in JavaHelp, including 68 single-word topics (versus 2 in News), raw URLs (4.2\% versus 1.3\%), code-like lines (11.9\% versus 1.2\%), and near-duplicate troubleshooting topics with peer content-word Jaccard similarity at least 0.35 (6.6\% versus 3.0\%).
+
+Luna's reading left 25 files with fewer than 16 complete bytes. In 13 more, enough bytes were present but the errors exceeded the correction budget. Across 60 files the decoder faced 705 erasures and 90 wrong bytes with Luna, compared with 545 and three with Bonsai. Counting complete bytes at the sender therefore explains the Bonsai failures but misses a second source of loss when the reading procedure changes.
+
+\subsubsection{A second pass over missing replies}
+\label{sec:packet-repair}
+
+After inspecting the failures, we tried the optional second pass of Section~\ref{sec:packet-method} on the 11 deficient batches. The sender used 49 of its 62 additional attempts and accepted 27 new replies. The total deficit fell from 31 complete bytes to four. The local model made 49 generation calls, 75 checks and 27 fresh readings. We retained the original readings for unchanged inputs.
+
+\PacketRepairTable
+
+Bonsai read all 27 new replies as intended and recovered seven additional files, bringing the number of complete batches to \TvBonsaiAfterPairs{} (Table~\ref{tab:packet-repair}). In ten additional grouped requests, Luna identified the intended topic in 21 of the 27 replies and recovered no additional file. With Luna, erasures fell to 683 but wrong complete bytes rose to 96. Neither reader released an incorrect file.
+
+We designed the second pass after seeing the initial failures. The sender used only gaps in its own output to choose slots, with no feedback from either reader. Since we reused the first drafts, the gain needs confirmation on new batches.
+
+The stopping rule leaves no room for a further loss or error in a block with exactly 16 complete bytes. Of the seven files still missing with Bonsai, four remained short at the sender and two lost a necessary byte during reading. In the seventh file, completing a byte exposed a wrong half. The decoder rejected the file.
+
+\paragraph{Diagnostic topic-filtering check on one failed JavaHelp batch.}
+To test the extractive-topic diagnosis directly, we revised extractive topic construction to strip fenced and indented code blocks and leading quote markers, reject candidates shorter than 24 characters or containing fewer than four alphabetic words outside URLs, reject syntax-heavy code lines, and enable deterministic Jaccard deduplication ($\le 0.35$) during panel preparation, alongside the optional parity safety margin ($m = 2$) in targeted repair. Re-preparing the first JavaHelp batch---which had originally accepted 77 of 112 replies (68.8\%) and recovered neither file, both ending at 15 complete bytes---reduced its topic count from 489 to 457 and automatically disqualified one shallow post whose cleaned list fell to seven topics (five bits); we replaced that post with one eligible post from the same JavaHelp archive. Using the same Bonsai~27B model, prompts, and eight-byte payloads, first-pass acceptance rose to 93 of 112 replies (83.0\%, $+14.2$ percentage points). Both files recovered byte for byte with 18 and 21 complete bytes ($+2$ and $+5$ bytes of parity margin), 93 of 93 valid packets, zero corrections, zero wrong files, and zero repair attempts needed. Because this live diagnostic covers one re-prepared batch ($n=1$) with one replaced post, it does not modify the 30-batch baseline counts or establish a general JavaHelp recovery rate; multi-batch replication on unseen posts remains future work.
+
+\subsubsection{Changes to the conversation and ordinary replies}
+\label{sec:packet-drift}
+
+We first tested how comment order affects recovery. We applied each change separately to nested sets of 7, 14 and 28 posts per batch. For insertion we used the withheld top-level comment. We kept the topics fixed and read the replies using either the new comment order or a saved copy of the original order. Before applying changes, we reproduced all original outcomes from the recorded topic choices.
+
+Inserting a top-level comment at the start of just seven posts per batch left no complete batch under the new order. The saved order preserved all 19 original successes (Table~\ref{tab:packet-changes}). We also shortened the first source comment to half its words, keeping at least one word. With the topics and identifiers fixed, the results stayed unchanged. Rebuilding the topics after an edit remains untested.
+
+\PacketChangesTable
+
+Even appending a comment can change how many bits the parent choice represents. The width increased on 37 of \TvPosts{} posts carrying 123 replies. Applying the change only to those 37 posts reproduced all 30 outcomes of the full test. The number of recovered files fell from 46 to 43 of 60. Appending only on the other 803 reproduced the original results.
+
+A saved order cannot restore deleted replies. Removing the first top-level comment and all its descendants on every post removed 1,051 of \TvReplies{} generated replies. Without the saved context the receiver skipped a further 420 replies because too few comments remained on their posts to offer the six bits needed for a packet. Even with the saved order the receiver recovered just one of 60 files.
+
+\paragraph{Shortening generated replies.}
+The 12-hour limit allowed fresh readings for \TvShort{} complete batches in the shortening test and \TvOrdinary{} in the ordinary-reply test. Each test included 11 News batches, with the rest from JavaHelp. One further shortening batch and two ordinary-reply batches were partial. Six batches in each test were never started. We compared each condition with unchanged replies from the same completed batches. All \TvBatches{} batches remain in the main result.
+
+On seven posts per batch, we kept the first half of each generated reply of at least four words, rounding down. Reading the 526 originals again changed one topic decision. For 135 replies (25.7\%), the shortened text led to a different topic from the fresh reading of the original. All 526 pairs of readings had valid choices. The receiver lost ten files and gained none (Table~\ref{tab:packet-controls}).
+
+\paragraph{Ordinary activity by the same sender.}
+We counted any file returned from a feed without a message as a false release. The 30 empty feeds produced none. We then assigned the four withheld comments per post to the same simulated sender, keeping their original parents. This construction combines comments from different people.
+
+Of 2,464 ordinary replies, 822 (33.4\%) yielded plausible packets. With no spare bit for a check, the share rose to 531 of 928 (57.2\%). No stream supplied more than seven unambiguous bytes of the 16 required. No file was released in the \TvOrdinary{} completed batches (95\% Wilson upper limit \TvFalseUpper). That limit covers only the completed batches. Eight feeds remain unresolved. Since no stream reached the decoding threshold, these controls tell us little about the final CRC-32 check alone.
+
+\PacketControlTable
+
+When genuine carriers and ordinary replies appeared together, the receiver could assign conflicting values to the same position. Adding four ordinary replies per post produced \TvFourConflicts{} such conflicts. Only one of \TvOrdinary{} batches still yielded both files, compared with 13 before the additions.
+
+We also tried both reading procedures on four of these batches, two per archive. Both recovered two complete batches on the unchanged replies. After shortening, Bonsai recovered two and Luna one. With one ordinary reply added per post, Bonsai recovered two and Luna none. Neither released a file from ordinary replies alone. This small comparison reuses four of the original transfers.
+
+\subsubsection{Source overlap and blinded assessment of the replies}
+\label{sec:packet-writing}
+
+We looked for eight consecutive words shared with a retained comment after case folding and removal of punctuation. Among replies of at least eight words, 796 of 2,681 generated replies (29.7\%) and 81 of 2,842 withheld replies (2.9\%) had a match. Of all \TvReplies{} generated replies, 45 matched a whole comment. Shared text can include quotations, standard phrases and code.
+
+To compare writing in the same context, we paired a generated and a withheld reply to the same parent. Each had to contain at least three words and the longer could have at most twice as many words as the shorter. Of \TvPosts{} posts, 337 qualified. We sampled 120 distinct posts across all 30 batches, 60 per archive, using the closest length match within each post. Median lengths were 35 words for generated replies and 32 for archived replies.
+
+Qwen~3.5~9B and Mistral~7B~Instruct v0.3 reviewed the pairs locally at temperature zero. Luna reviewed the masked pairs at high reasoning effort in 24 grouped requests. We kept each pair's two presentation orders in separate requests. We hid the source labels and obtained separate scores for writing and relevance on a scale from 1 to 5. We also asked which reply sounded more human, allowing a tie, and repeated the question in reverse order. We subtracted the archived score from the generated score and resampled whole batches 10,000 times for the intervals in Table~\ref{tab:packet-writing}.
+
+\PacketWritingTable
+
+The local reviewers gave higher writing scores to generated replies. Their relevance intervals included zero. Luna's writing interval included zero, but it rated the generated replies 0.69 points lower on relevance. The gap was 0.80 points on News, where Bonsai recovered every file, and 0.58 on JavaHelp.
+
+In the comparison of human likeness, Mistral chose the first position twice on 103 pairs and Qwen did so on 44. Luna consistently chose the archived reply on 88 pairs, 44 per archive. All three reviewers gave valid answers on 107 pairs. Only eight pairs had stable choices from all three, and on five they agreed.
+
+We excluded a pair if either reply shared eight consecutive words with the source, the generated reply matched a full comment, or the replies became identical after normalization. This left 90 pairs across all 30 batches. Mistral returned usable writing scores on 86 and relevance scores on 88. Qwen and Luna scored all 90 pairs.
+
+All six mean differences kept their signs. Luna's writing difference was $+0.29$ with an interval spanning zero. Its relevance difference was $-0.76$ with an interval entirely below zero. These judgments cover matchable replies only. They provide no human ratings or independent check of factual accuracy.

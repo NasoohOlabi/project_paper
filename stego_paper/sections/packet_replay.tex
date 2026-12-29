@@ -1,0 +1,22 @@
+\subsubsection{How much redundancy remains after reading the replies?}
+\label{sec:packet-replay}
+
+Two readers can recover identical files yet leave different margins for further loss. We kept the 4,612 replies carrying the compressed pair and changed how the receiver identified each topic (Section~\ref{sec:packet-reader-setup}). Bonsai and GPT-6 Luna selected the same topic for \TvLargeAgree{} replies. Both recovered the two original files byte for byte.
+
+With Bonsai the decoder filled 509 erasures. With Luna it filled 711 and corrected 99 wrong bytes. Each correction of a wrong byte consumes twice the parity needed for an erasure. In the block with the least capacity left, the remaining allowance for erasures, $r-2e-s$, was 29 bytes with Bonsai and 10 with Luna.
+
+\PacketLargeLossTable
+
+We then applied the same \TvMasks{} deletion patterns to each set of decisions. For each random subset, we sampled replies or active posts without replacement, keeping the eligible post list fixed. Removing a post removed all its carrier replies. For consecutive loss we considered every possible start in the sequence of emitted replies, without wrapping. At 10\% random reply loss, both files survived all 1,000 trials with Bonsai and 590 with Luna (Table~\ref{tab:packet-large-loss}). At 30\% and 40\% neither reader recovered both under any tested pattern. Neither released an incorrect file. These trials reuse a single send.
+
+\paragraph{Why the order matters.}
+At 20\% loss, Bonsai recovered both files in 719 of 1,000 random reply trials and in all 3,691 consecutive windows. Interleaving spreads a consecutive gap over the blocks. In the unequal pair of Section~\ref{sec:packet-scale}, where the blocks were sent in sequence, only 3 of 1,357 windows at 5\% loss preserved both files. The two sends also differed in block size, parity and payload.
+
+To isolate ordering, we used Bonsai's observations and encoded the compressed pair again at depths 2, 4, 5, 10 and 20. Each setting preserved the 508 empty slots, the single rejected reply and the number of encoded bytes. At depth 20 the decoder tolerated a gap of 1,100 consecutive replies at every possible start. At depth 2 the corresponding limit was 90. Only depth 20 used the original generated replies. The other depths test the code with the same missing positions, without generating new text.
+
+\paragraph{A bound for random reply loss.}
+For this transfer each accepted packet has a distinct byte address. Removing $x$ correct and $y$ erroneous bytes from a block changes the correction cost from $2e+s$ to $2e+s+x-y$. Losing an erroneous byte replaces an unknown error with a known erasure. For a block with $c$ correct and $e$ wrong bytes, $\binom{c}{x}\binom{e}{y}$ subsets remove exactly those numbers. We counted a subset when the resulting cost stayed within the block's 47 parity bytes. For each allocation of $m$ removals among the 40 blocks and the already rejected replies, we multiplied the corresponding counts. We summed over all allocations and divided by $\binom{4612}{m}$.
+
+The largest $m$ for which at least 95\% of these subsets satisfied the bound in every block was 811 replies (17.58\%) with Bonsai and 309 (6.70\%) with Luna. These fractions describe the recorded decisions.
+
+The bound guarantees correction within its range. In the 1,000 trials at 10\% random reply loss, 589 Luna cases met it and 590 decoded successfully. In the extra success, one block had 40 erasures and four errors. Its cost reached 48, one above the bound.

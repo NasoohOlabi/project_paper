@@ -1,0 +1,30 @@
+% Each cell represents one byte, grouped by the number of accepted halves.
+% The parent figure supplies the reading direction and the three short labels.
+\definecolor{PacketInk}{HTML}{1E456B}
+\definecolor{PacketStroke}{HTML}{61758A}
+\setlength{\fboxrule}{0.4pt}
+\setlength{\fboxsep}{0.4pt}
+\setlength{\tabcolsep}{6pt}
+\ExplSyntaxOn
+\newcommand{\PacketCells}[3]{%
+  \prg_replicate:nn {#1}
+    {
+      \kern 0.9pt
+      \fcolorbox{PacketStroke}{white}
+        {
+          \textcolor{#2}{\rule{3.9pt}{12pt}}
+          \kern 0.35pt
+          \textcolor{PacketStroke}{\rule{0.35pt}{12pt}}
+          \kern 0.35pt
+          \textcolor{#3}{\rule{3.9pt}{12pt}}
+        }
+      \kern 0.9pt
+    }
+}
+\ExplSyntaxOff
+\begin{tabular}{@{}ccc@{}}
+\PacketCells{\TvFullBytes}{PacketInk}{PacketInk} &
+\PacketCells{\TvSingleBytes}{PacketInk}{white} &
+\PacketCells{\TvEmptyBytes}{white}{white} \\[2pt]
+\PacketFullLabel & \PacketSingleLabel & \PacketEmptyLabel
+\end{tabular}

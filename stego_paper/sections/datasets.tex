@@ -4,11 +4,11 @@
 
 The data choices follow the questions being tested. Comparing comment quality requires shared post contexts and an explicit rule for selecting generated pairs. Testing message recovery additionally requires specifying where the secret text comes from: a source excerpt can compress differently from an independently assigned message. Testing context reconstruction requires the parties to obtain their inputs separately. These distinctions explain why the evaluation uses more than one collection.
 
-Table~\ref{tab:dataset-map} is a reference map for those collections and their supporting checks. Its ten rows include experiments, prompt-development comparisons, repeated-preparation validation, and transport diagnostics; they do not represent ten independent datasets. The explanation below connects the selection choices, while Table~\ref{tab:evidence-levels} identifies the corresponding outcomes.
+Table~\ref{tab:dataset-map} maps the collections to the questions they address. Some experiments use the same posts or messages. In particular, a new pattern of missing replies changes the conditions of reception while keeping the underlying text fixed. Table~\ref{tab:evidence-levels} identifies the corresponding outcomes.
 
 \begin{table}[!htbp]
 \centering\small
-\caption{Source material and payload selection across the ten experiment and validation groups. Counts of source posts, generated pairs, and diagnostic cases refer to different units.}
+\caption{Source material and payload selection across experiments and supporting checks. Counts of source posts, generated pairs, and diagnostic cases refer to different units.}
 \label{tab:dataset-map}
 \begin{tabularx}{\linewidth}{|p{0.23\linewidth}|X|X|}
 \hline
@@ -23,6 +23,7 @@ Offline transport checks & Controlled carrier/decoder inputs and deliberately da
 Source-excerpt recovery & \DsExcerptPosts{} frozen prepared news posts. & Messages are excerpts of shared source texts, selected for dictionary-based compression. \\ \hline
 Independent-payload development & \DsIndependentPosts{} posts: \DsDevelopmentReused{} reused body posts and \DsDevelopmentAdditional{} additional title-only posts. & Independent eight-byte printable messages; seven attempted before stopping. \\ \hline
 Archive reconstruction & Six earlier writer-comparison posts; six-post development and six-post untouched panels. & Development reuses the earlier six; the untouched panel uses different posts. Independent eight-byte messages. \\ \hline
+Messages across posts & Development samples, a 1,280-post panel for the compressed pair and \TvPosts{} posts for replication. & Early batches overlap. The \TvBatches{} new batches use distinct files. Replays reuse replies. \\ \hline
 \end{tabularx}
 \end{table}
 
@@ -42,7 +43,16 @@ The source-excerpt recovery batch uses \DsExcerptPosts{} frozen prepared news po
 
 The archive experiments obtain posts and comments through the public archive. The earlier writer comparison selects the first six successfully acquired eligible posts in recorded acquisition order. Its six posts are reused by the development policy comparison: two AskScience and four technology posts. The untouched panel uses six different posts, two each from AskScience, technology, and news. Eligibility requires at least 24 available archived comments, so sparse threads are excluded. Four untouched-panel posts are newly acquired; the other two were acquired earlier but had not been used for generation. Here ``untouched'' describes prior use for generation and policy development, not a claim that every source was newly downloaded. Independent eight-byte printable messages are derived from source identity and a round-specific salt. Policies within a panel use the same posts and assigned messages, enabling paired comparisons; they do not create new independent source samples.
 
+\subsubsection{Sampling conversations for repeated transfers}
+\label{sec:packet-sample}
+
+We drew 15 batches of 28 posts from each of two archives, News and JavaHelp. We excluded the earlier transfer panels and the available lists of posts used for benchmark development and paired comparison. Within the \TvBatches{} new batches, post identifiers, normalized titles, ordered topic lists and assigned files were distinct. Each batch carried two different uncompressed eight-byte alphanumeric strings drawn with a fixed seed. We kept each batch regardless of how many replies the sender produced.
+
+We used the title and up to 127 comments per post, excluding article and question bodies and external searches. For JavaHelp we skipped source files smaller than 7,000 bytes. Before extracting topics, we reserved one top-level comment, favoring a small subtree, and three leaf replies per post. Each reserved comment had 3 to 150 words and occurred only once in the bounded tree after case folding and removal of punctuation. We omitted descendants of the held-out comment and retained the parents of the three leaves. The 3,360 withheld texts served as ordinary replies in the controls and as candidates for the writing comparison. Their selection ruled out full matches to a retained comment by construction.
+
+We extracted at most 32 topics and required at least two choices and six available selection bits per post. This criterion favors active conversations. Different posts can still involve the same people or events. The sample gives equal weight to the two archives.
+
 \subsubsection{Locating failures within the communication process}
 Repeated-preparation validation compares search queries, collected texts, and topic ordering for the same input. Offline transport diagnostics instead use controlled topic observations, including damaged streams, to isolate assembly and error handling. The three clean-message cases and four damaged cases in the overview are diagnostic cases, not a sampled corpus of seven posts. The 25 source-excerpt transport checks reuse the corresponding prepared contexts and messages. Component tests described in Section~\ref{sec:receiver-operation} provide another level of validation and are not added to experimental population counts.
 
-Together, these checks help separate a failure to build matching lists from a failure to identify a comment's topic or assemble its bits. Each result is interpreted within its own population rather than through a combined count across the ten groups.
+Together, these checks help separate a failure to build matching lists from a failure to identify a comment's topic or assemble its bits. Each result has its own sample and denominator.

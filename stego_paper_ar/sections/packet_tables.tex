@@ -1,0 +1,127 @@
+% Numeric cells come from the same checked data as the English edition.
+\newcommand{\TvPair}[2]{\NUM{#1} & \NUM{#2}}
+
+\newcommand{\PacketReplicationTable}{%
+\begin{table}[H]
+\centering\setstretch{1.07}\small
+\caption[استعادة الملفين معا في أرشيفي الأخبار و\EN{JavaHelp} بطريقتين للاستقبال]{استعادة الملفات من الردود نفسها. لا تحسب الدفعة ناجحة إلا إذا طابق الملفان أصليهما. يخص مجال الثقة بطريقة ويلسون نسبة الدفعات الناجحة عند استخدام \EN{Bonsai}.}
+\label{tab:packet-replication}
+\begin{RTL}
+\begin{tabular}{|C|C|C|C|C|C|}
+\hline
+& \multicolumn{3}{C|}{\EN{Bonsai}} & \multicolumn{2}{C|}{\EN{Luna}} \\ \hline
+الأرشيف & الدفعات & مجال الثقة \NUM{95\%} & الملفات & الدفعات & الملفات \\ \hline
+الأخبار & \NUM{\TvNewsBonsaiPairs} & \NUM{\TvNewsWilson} & \NUM{\TvNewsBonsaiFiles} & \NUM{\TvNewsLunaPairs} & \NUM{\TvNewsLunaFiles} \\ \hline
+\EN{JavaHelp} & \NUM{\TvJavaBonsaiPairs} & \NUM{\TvJavaWilson} & \NUM{\TvJavaBonsaiFiles} & \NUM{\TvJavaLunaPairs} & \NUM{\TvJavaLunaFiles} \\ \hline
+المجموع & \NUM{\TvAllBonsaiPairs} & \NUM{\TvAllWilson} & \NUM{\TvAllBonsaiFiles} & \NUM{\TvAllLunaPairs} & \NUM{\TvAllLunaFiles} \\ \hline
+\end{tabular}
+\end{RTL}
+\end{table}%
+}
+
+\newcommand{\PacketRepairTable}{%
+\begin{table}[H]
+\centering\setstretch{1.07}\small
+\caption[أثر جولة التوليد الاستكشافية في عدد الملفات والدفعات المستعادة]{أثر الجولة الاستكشافية لتوليد ردود إضافية في الدفعات الأصلية كلها، بما فيها الدفعات التي لم تتغير. احتفظ كل من النموذجين بجميع الملفات التي استعادها في الجولة الأولى.}
+\label{tab:packet-repair}
+\begin{RTL}
+\begin{tabular}{|C|C|C|C|C|}
+\hline
+& \multicolumn{2}{C|}{الدفعات المكتملة} & \multicolumn{2}{C|}{الملفات المطابقة للأصل} \\ \hline
+نموذج الاستقبال & قبل الجولة & بعدها & قبل الجولة & بعدها \\ \hline
+\EN{Bonsai} & \NUM{\TvAllBonsaiPairs} & \NUM{\TvBonsaiAfterPairs} & \NUM{\TvAllBonsaiFiles} & \NUM{\TvBonsaiAfterFiles} \\ \hline
+\EN{Luna} & \NUM{\TvAllLunaPairs} & \NUM{\TvLunaAfterPairs} & \NUM{\TvAllLunaFiles} & \NUM{\TvLunaAfterFiles} \\ \hline
+\end{tabular}
+\end{RTL}
+\end{table}%
+}
+
+\newcommand{\PacketChangesTable}{%
+\begin{table}[H]
+\centering\setstretch{1.07}\small
+\caption[استعادة الملفين عند تغير ترتيب التعليقات أو حذفها]{عدد الدفعات التي استعيد فيها الملفان من أصل \NUM{\TvBatches} دفعة، عند اعتماد ترتيب التعليقات الحالي أو المحفوظ. طبق كل تغيير على العدد المبين من المنشورات في كل دفعة، وبقيت الردود المحذوفة غائبة في الحالتين.}
+\label{tab:packet-changes}
+\setlength{\tabcolsep}{5pt}
+\begin{RTL}
+\begin{tabular}{|C|C|C|C|C|C|C|}
+\hline
+& \multicolumn{2}{C|}{\NUM{7} منشورات} & \multicolumn{2}{C|}{\NUM{14} منشورا} & \multicolumn{2}{C|}{\NUM{28} منشورا} \\ \hline
+التعديل على التعليقات المباشرة & الحالي & المحفوظ & الحالي & المحفوظ & الحالي & المحفوظ \\ \hline
+إضافة تعليق في النهاية & \TvAppendSeven & \TvAppendHalf & \TvAppendAll \\ \hline
+إضافة تعليق في البداية & \TvPrependSeven & \TvPrependHalf & \TvPrependAll \\ \hline
+عكس الترتيب & \TvReverseSeven & \TvReverseHalf & \TvReverseAll \\ \hline
+اختصار التعليق الأول & \TvEditSeven & \TvEditHalf & \TvEditAll \\ \hline
+حذف التعليق الأول وكل ما تفرع عنه & \TvDeleteSeven & \TvDeleteHalf & \TvDeleteAll \\ \hline
+\end{tabular}
+\end{RTL}
+\end{table}%
+}
+
+\newcommand{\PacketControlTable}{%
+\begin{table}[H]
+\centering\setstretch{1.07}\small
+\caption[أثر اختصار الردود وإضافة ردود عادية في استعادة الملفات]{نتائج \EN{Bonsai} في اختبارين مقترنين. يخص القسم الأول اختصار الردود في \NUM{\TvShort} دفعة، والثاني إضافة ردود عادية في \NUM{\TvOrdinary} دفعة. يحدث التعارض عند ورود قيمتين مختلفتين للموضع نفسه. ولم يسلم المستقبل أي ملف خاطئ.}
+\label{tab:packet-controls}
+\begin{RTL}
+\begin{tabular}{|C|C|C|C|}
+\hline
+الردود المتاحة للمستقبل & الدفعات الناجحة & الملفات المطابقة & التعارضات \\ \hline
+قراءة جديدة للردود الأصلية & \NUM{\TvOriginalPairs} & \NUM{\TvOriginalFiles} & \NUM{\TvOriginalConflicts} \\ \hline
+اختصار الردود المختارة إلى نصفها الأول & \NUM{\TvShortenedPairs} & \NUM{\TvShortenedFiles} & \NUM{\TvShortenedConflicts} \\ \hline\hline
+دون إضافة ردود عادية & \NUM{\TvUnmixedPairs} & \NUM{\TvUnmixedFiles} & \NUM{\TvUnmixedConflicts} \\ \hline
+إضافة رد واحد لكل منشور & \NUM{\TvOnePairs} & \NUM{\TvOneFiles} & \NUM{\TvOneConflicts} \\ \hline
+إضافة ردين لكل منشور & \NUM{\TvTwoPairs} & \NUM{\TvTwoFiles} & \NUM{\TvTwoConflicts} \\ \hline
+إضافة أربعة ردود لكل منشور & \NUM{\TvFourPairs} & \NUM{\TvFourFiles} & \NUM{\TvFourConflicts} \\ \hline
+\end{tabular}
+\end{RTL}
+\end{table}%
+}
+
+\newcommand{\PacketWritingTable}{%
+\begin{table}[H]
+\centering\setstretch{1.07}\small
+\caption[تقييم الصياغة وملاءمة السياق وأثر ترتيب عرض الردين على المحكمين]{أحكام النماذج على \NUM{120} زوجا من الردود بعد إخفاء مصدرها. يبين القسم الأول متوسط فرق الدرجات (درجة الرد المولد مطروحا منها درجة الرد المؤرشف) ومجال الثقة عند \NUM{95\%} وعدد الأزواج الصالحة لكل معيار. ويبين الثاني أي الردين عده المحكم أقرب إلى كتابة البشر في ترتيبي العرض.}
+\label{tab:packet-writing}
+\setlength{\tabcolsep}{4pt}
+\begin{RTL}
+\begin{tabular}{|C|C|C|C|C|}
+\hline
+المحكم & جودة الصياغة & الأزواج & ملاءمة السياق & الأزواج \\ \hline
+\EN{Qwen} & \NUM{\TvQwenWriting} & \NUM{\TvQwenWritingN} & \NUM{\TvQwenRelevance} & \NUM{\TvQwenRelevanceN} \\ \hline
+\EN{Mistral} & \NUM{\TvMistralWriting} & \NUM{\TvMistralWritingN} & \NUM{\TvMistralRelevance} & \NUM{\TvMistralRelevanceN} \\ \hline
+\EN{Luna} & \NUM{\TvLunaWriting} & \NUM{\TvLunaWritingN} & \NUM{\TvLunaRelevance} & \NUM{\TvLunaRelevanceN} \\ \hline
+\end{tabular}
+\par\smallskip
+\begin{tabular}{|C|C|C|C|C|}
+\hline
+المحكم & المؤرشف & المولد & تغير الاختيار & جواب غير صالح \\ \hline
+\EN{Qwen} & \NUM{\TvQwenHistorical} & \NUM{\TvQwenGenerated} & \NUM{\TvQwenChanged} & \NUM{\TvQwenInvalid} \\ \hline
+\EN{Mistral} & \NUM{\TvMistralHistorical} & \NUM{\TvMistralGenerated} & \NUM{\TvMistralChanged} & \NUM{\TvMistralInvalid} \\ \hline
+\EN{Luna} & \NUM{\TvLunaHistorical} & \NUM{\TvLunaGenerated} & \NUM{\TvLunaChanged} & \NUM{\TvLunaInvalid} \\ \hline
+\end{tabular}
+\end{RTL}
+\end{table}%
+}
+
+\newcommand{\PacketLargeLossTable}{%
+\begin{table}[H]
+\centering\setstretch{1.07}\small
+\caption[استعادة ملفين بحجم \EN{32~KiB} لكل منهما بعد حذف ردود أو منشورات]{عدد مرات استعادة الملفين معا بعد فقد إضافي، وحجم كل منهما قبل الضغط \EN{32~KiB}. لكل نسبة فقد سحبنا ألف مجموعة عشوائية من أصل \NUM{4{,}612} ردا ومثلها من أصل \NUM{1{,}271} منشورا ظهر فيها رد للمرسل. وعند فقد ردود متتالية اختبرنا جميع مواضع البداية الممكنة.}
+\label{tab:packet-large-loss}
+\setlength{\tabcolsep}{4pt}
+\begin{RTL}
+\begin{tabular}{|C|C|C|C|C|C|C|C|}
+\hline
+& \multicolumn{2}{C|}{ردود عشوائية} & \multicolumn{2}{C|}{منشورات عشوائية} & \multicolumn{3}{C|}{ردود متتالية} \\ \hline
+الفقد & \EN{Bonsai} & \EN{Luna} & \EN{Bonsai} & \EN{Luna} & \EN{Bonsai} & \EN{Luna} & مواضع البداية \\ \hline
+\NUM{5\%} & \TvReplyFive & \TvPostFive & \TvBurstFive & \NUM{\TvStartsFive} \\ \hline
+\NUM{10\%} & \TvReplyTen & \TvPostTen & \TvBurstTen & \NUM{\TvStartsTen} \\ \hline
+\NUM{15\%} & \TvReplyFifteen & \TvPostFifteen & \TvBurstFifteen & \NUM{\TvStartsFifteen} \\ \hline
+\NUM{20\%} & \TvReplyTwenty & \TvPostTwenty & \TvBurstTwenty & \NUM{\TvStartsTwenty} \\ \hline
+\NUM{25\%} & \TvReplyQuarter & \TvPostQuarter & \TvBurstQuarter & \NUM{\TvStartsQuarter} \\ \hline
+\NUM{30\%} & \TvReplyThirty & \TvPostThirty & \TvBurstThirty & \NUM{\TvStartsThirty} \\ \hline
+\NUM{40\%} & \TvReplyForty & \TvPostForty & \TvBurstForty & \NUM{\TvStartsForty} \\ \hline
+\end{tabular}
+\end{RTL}
+\end{table}%
+}

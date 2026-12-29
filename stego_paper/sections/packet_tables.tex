@@ -1,0 +1,134 @@
+% Numeric cells come from the same checked data as the Arabic edition.
+\newcommand{\TvPair}[2]{#1 & #2}
+
+\newcommand{\PacketReplicationTable}{%
+\begin{table}[!htbp]
+\centering\small
+\caption{Exact recovery on the same replies. A batch counts only if both files match. The Wilson interval refers to the fraction of complete batches with Bonsai.}
+\label{tab:packet-replication}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+& \multicolumn{3}{c}{Bonsai} & \multicolumn{2}{c}{Luna} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-6}
+Archive & Batches & 95\% interval & Files & Batches & Files \\
+\midrule
+News & \TvNewsBonsaiPairs & \TvNewsWilson & \TvNewsBonsaiFiles & \TvNewsLunaPairs & \TvNewsLunaFiles \\
+JavaHelp & \TvJavaBonsaiPairs & \TvJavaWilson & \TvJavaBonsaiFiles & \TvJavaLunaPairs & \TvJavaLunaFiles \\
+\midrule
+Both archives & \TvAllBonsaiPairs & \TvAllWilson & \TvAllBonsaiFiles & \TvAllLunaPairs & \TvAllLunaFiles \\
+\bottomrule
+\end{tabular*}
+\end{table}%
+}
+
+\newcommand{\PacketRepairTable}{%
+\begin{table}[!htbp]
+\centering\small
+\caption{Exploratory second pass on the original batches. Counts include the unchanged batches. Each reader retained every file it had already recovered.}
+\label{tab:packet-repair}
+\begin{tabular*}{0.91\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+& \multicolumn{2}{c}{Complete batches} & \multicolumn{2}{c}{Exact files} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Reader & Before & After & Before & After \\
+\midrule
+Bonsai & \TvAllBonsaiPairs & \TvBonsaiAfterPairs & \TvAllBonsaiFiles & \TvBonsaiAfterFiles \\
+Luna & \TvAllLunaPairs & \TvLunaAfterPairs & \TvAllLunaFiles & \TvLunaAfterFiles \\
+\bottomrule
+\end{tabular*}
+\end{table}%
+}
+
+\newcommand{\PacketChangesTable}{%
+\begin{table}[!htbp]
+\centering\small
+\caption{Batches recovering both files out of \TvBatches{} with the changed or saved comment order. Each operation targets the indicated number of posts per batch. Deleted replies stay absent in both conditions.}
+\label{tab:packet-changes}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\toprule
+& \multicolumn{2}{c}{7 posts} & \multicolumn{2}{c}{14 posts} & \multicolumn{2}{c}{28 posts} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Change to top-level comments & Current & Saved & Current & Saved & Current & Saved \\
+\midrule
+Add one at the end & \TvAppendSeven & \TvAppendHalf & \TvAppendAll \\
+Insert one at the start & \TvPrependSeven & \TvPrependHalf & \TvPrependAll \\
+Reverse the order & \TvReverseSeven & \TvReverseHalf & \TvReverseAll \\
+Shorten the first & \TvEditSeven & \TvEditHalf & \TvEditAll \\
+Delete the first and its descendants & \TvDeleteSeven & \TvDeleteHalf & \TvDeleteAll \\
+\bottomrule
+\end{tabular*}
+\end{table}%
+}
+
+\newcommand{\PacketControlTable}{%
+\begin{table}[H]
+\centering\small
+\caption{Bonsai recovery on matched batches. The upper panel tests shortening (\TvShort{} batches) and the lower panel tests added activity (\TvOrdinary{} batches). A conflict occurs when two values claim the same position. Neither test produced an incorrect file.}
+\label{tab:packet-controls}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+Replies shown to the receiver & Both files & Exact files & Conflicts \\
+\midrule
+Original replies read again & \TvOriginalPairs & \TvOriginalFiles & \TvOriginalConflicts \\
+First half of each selected reply & \TvShortenedPairs & \TvShortenedFiles & \TvShortenedConflicts \\
+\midrule
+No ordinary replies added & \TvUnmixedPairs & \TvUnmixedFiles & \TvUnmixedConflicts \\
+One added per post & \TvOnePairs & \TvOneFiles & \TvOneConflicts \\
+Two added per post & \TvTwoPairs & \TvTwoFiles & \TvTwoConflicts \\
+Four added per post & \TvFourPairs & \TvFourFiles & \TvFourConflicts \\
+\bottomrule
+\end{tabular*}
+\end{table}%
+}
+
+\newcommand{\PacketWritingTable}{%
+\begin{table}[H]
+\centering\small
+\caption{Blinded judgments on 120 pairs. The upper panel gives the mean score difference (generated minus archived) with a 95\% interval and the number of usable pairs $n$. The lower panel counts which reply sounded more human in both orders.}
+\label{tab:packet-writing}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+Reviewer & Writing quality & $n$ & Relevance & $n$ \\
+\midrule
+Qwen & \TvQwenWriting & \TvQwenWritingN & \TvQwenRelevance & \TvQwenRelevanceN \\
+Mistral & \TvMistralWriting & \TvMistralWritingN & \TvMistralRelevance & \TvMistralRelevanceN \\
+Luna & \TvLunaWriting & \TvLunaWritingN & \TvLunaRelevance & \TvLunaRelevanceN \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+Reviewer & Archived & Generated & Choice changed & Invalid \\
+\midrule
+Qwen & \TvQwenHistorical & \TvQwenGenerated & \TvQwenChanged & \TvQwenInvalid \\
+Mistral & \TvMistralHistorical & \TvMistralGenerated & \TvMistralChanged & \TvMistralInvalid \\
+Luna & \TvLunaHistorical & \TvLunaGenerated & \TvLunaChanged & \TvLunaInvalid \\
+\bottomrule
+\end{tabular*}
+\end{table}%
+}
+
+\newcommand{\PacketLargeLossTable}{%
+\begin{table}[!htbp]
+\centering\small
+\caption{Recovery of both files after additional loss on one send of two 32~KiB files compressed before transmission. At each rate we drew 1,000 subsets of the 4,612 replies and 1,000 of the 1,271 active posts. Bursts cover all possible starts in send order.}
+\label{tab:packet-large-loss}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Random replies} & \multicolumn{2}{c}{Random posts} & \multicolumn{3}{c}{Burst of replies} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-8}
+Loss & Bonsai & Luna & Bonsai & Luna & Bonsai & Luna & Starts \\
+\midrule
+5\% & \TvReplyFive & \TvPostFive & \TvBurstFive & \TvStartsFive \\
+10\% & \TvReplyTen & \TvPostTen & \TvBurstTen & \TvStartsTen \\
+15\% & \TvReplyFifteen & \TvPostFifteen & \TvBurstFifteen & \TvStartsFifteen \\
+20\% & \TvReplyTwenty & \TvPostTwenty & \TvBurstTwenty & \TvStartsTwenty \\
+25\% & \TvReplyQuarter & \TvPostQuarter & \TvBurstQuarter & \TvStartsQuarter \\
+30\% & \TvReplyThirty & \TvPostThirty & \TvBurstThirty & \TvStartsThirty \\
+40\% & \TvReplyForty & \TvPostForty & \TvBurstForty & \TvStartsForty \\
+\bottomrule
+\end{tabular*}
+\end{table}%
+}

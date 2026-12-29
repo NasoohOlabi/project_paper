@@ -1,5 +1,22 @@
 # Arabic-to-English revision coverage
 
+## Repeated delivery, conversation changes and writing assessment (27 December 2026)
+
+The English and Arabic editions now cover the same evidence in the following places.
+
+| Topic | Shared locations in both editions | Scope |
+| --- | --- | --- |
+| Sampling and model roles | `sec:packet-sample`, `sec:packet-reader-setup` | Thirty disjoint sets of 28 posts. The local writer also checked candidates. The supplemental hosted reader received grouped and masked questions. |
+| Missing replies | `sec:packet-method`, `sec:packet-replay`, `tab:packet-large-loss` | One compressed pair of 32 KiB files read twice. The seven rates reuse the same replies. The correction bound and observed decoder outcomes are separate. |
+| Repetition and sender follow-up | `sec:packet-replication`, `fig:packet-halves`, `sec:packet-repair` | Separate counts for batches and files, breakdown by archive, a 40-reply example and an exploratory second pass on existing material. |
+| Conversation changes and ordinary replies | `sec:packet-drift`, `tab:packet-changes`, `tab:packet-controls` | Fixed topics, current and saved order, 23 completed shortening comparisons and 22 completed ordinary-activity comparisons. |
+| Wording and scope | `sec:packet-writing`, `sec:research-answers`, evaluation limits and `sec:conclusion` | Separate results for three model reviewers on 120 pairs. The 244-post ZLG comparison keeps its own denominator. Neither abstract changed. |
+| JavaHelp diagnosis and single-batch fix check | `sec:packet-method`, `sec:packet-replication`, `sec:packet-repair`, `sec:research-answers`, `sec:conclusion` | Explains the 44/56 split-byte cliff and verbatim Q\&A topic noise, documents optional repair safety margin $m$, and reports the $n=1$ re-prepared `batch-00` live check (77/112 $\to$ 93/112, 0/2 $\to$ 2/2 files) without altering the 30-batch baseline counts. Neither abstract changed. |
+
+The paper checkout began at `ec4ecb683a3b42be54834e618d60af4fba62ab64` and the backend checkout at `4c909ccb9225e3d2696964b19e5cc446b4596ef1`. Both included local work beyond those commits. The revisions build on the existing bilingual packet sections and retain the prior large-transfer tables. See [the transport notes](MULTICOMMENT_TRANSPORT_NOTES.md#repeated-transfers-and-alternate-readings) for the observation archive, digests and offline rebuild commands. The six new tables and the split-byte example use the same `common/data/transport_validity_values.tex` in both editions.
+
+## Earlier Arabic-to-English port
+
 The approved Arabic revisions are the source for this port. English wording follows the same method rather than literal Arabic phrasing. Both abstracts are unchanged.
 
 | Author note or subsequent choice | Arabic artifact | English artifact | Result |

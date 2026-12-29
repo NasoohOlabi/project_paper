@@ -1,0 +1,42 @@
+\subsection{Recovering simultaneous messages across posts}
+\label{sec:packet-evaluation}
+
+Can a receiver separate the replies belonging to different messages without a list of carrier comments? We tested the packet format in Section~\ref{sec:packet-method} on local copies of discussion threads. We shuffled the posts before reception. Both parties shared the original context, and the receiver knew which account to follow. No replies were published to Reddit.
+
+For each reply accepted by the sender, the receiver made a fresh call to the same local model (\texttt{prism-ml/bonsai-27b}) with the same classification prompt. The model also wrote the candidates. The experiment therefore measures repeatability on replies that passed the sender's checks. Sections~\ref{sec:packet-replay} and~\ref{sec:packet-replication} examine how often another reader selects the same topic and how the differences affect recovery.
+
+\subsubsection{The first eleven batches}
+The sender produced 1,706 of 1,888 planned replies. The receiver read all 1,706 packets correctly and recovered 24 of 24 assigned messages, totaling 976 original bytes. Five batches used the same pair of messages, leaving 16 distinct payloads. Three batches used older news posts with repeated topic lists. Excluding those batches leaves 18 successful deliveries in eight batches, covering ten distinct payloads. These exploratory counts are separate from the archive and quality comparisons.
+
+The largest uncompressed pair in these batches consisted of two 256-byte files. Each file and its eight-byte header filled three 88-byte data blocks. Adding 40 parity bytes to each block gave 384 planned replies per file. Of 768 positions, 681 produced replies on 379 of the 384 eligible posts. The replies contained 22,708 words, or 0.180 source bits per word. With interleaving, the 45 missing bytes of the first file fell across its blocks as 9, 18 and 18. The corresponding counts for the second file were 11, 15 and 16. Each block thus remained within its own 40-byte limit.
+
+A separate batch recovered four 16-byte files from 144 replies. The files contained Arabic text, Chinese text, an English line with a two-byte line ending, and an emoji respectively. The cover replies were in English throughout.
+
+\subsubsection{How much further loss could the receiver tolerate?}
+
+We removed a fraction of the 681 recorded replies at random, removed all replies on randomly selected active posts, or removed one continuous run of replies in generation order. Post removal preserved the original list of eligible post identifiers. Each cell in Table~\ref{tab:packet-loss} counts how often both files were recovered under 100 deletion patterns. The 87 generation gaps were already present. No new model decisions entered these replays.
+
+\begin{table}[H]
+\centering\small
+\newcommand{\PacketLossBody}{}%
+\newcommand{\PacketLossRow}[4]{%
+\expandafter\def\expandafter\PacketLossBody\expandafter{\PacketLossBody #1\% & #2 & #3 & #4 \\}%
+}%
+\input{../common/data/transport_loss_rows.tex}%
+\caption{Exact recoveries of both 256-byte files per 100 deletion patterns. The percentages refer to active posts in the third column and to emitted replies in the other two loss conditions.}
+\label{tab:packet-loss}
+\begin{tabular}{rrrr}
+\hline
+Additional loss & Random replies & Whole posts & Consecutive burst \\
+\hline
+\PacketLossBody%
+\hline
+\end{tabular}
+\end{table}
+
+At 15\% additional random reply loss, both files were recovered in 90 cases. At 20\% the count fell to eight. Across the eleven batches and all loss settings, 16,500 of 23,100 replays recovered every assigned message. Some of the remaining replays recovered only part of a batch. None released an incorrect message. These are repeated tests of fixed observations. They provide no independent estimate of the probability of successful delivery.
+
+\subsubsection{Receiver cost and writing quality}
+We also reprocessed four batches without additional deletions, using a receiver that first ranked topics by semantic and lexical similarity. It called the language model for rejected packets if the batch was incomplete and then for the remaining replies if needed. All four batches were recovered exactly. The two archive batches helped us design this rule. They required 10 of 72 and 126 of 126 possible classification calls. We fixed the rule before testing the four-file batch and the 256-byte pair. Neither needed a classification call, although ranking and error correction still ran locally. For the latter pair, the first pass rejected 31 packets and the decoder corrected 48 erroneous bytes. This saving in receiver calls consumed part of the capacity for repairing further losses. The sender's work was unchanged.
+
+Exact recovery also leaves the quality of the writing unresolved. Among replies of at least eight words in the 256-byte trial, 228 of 674 shared a sequence of eight words with an archived comment on the same post after case and punctuation normalization. The corresponding count was 24 of 549 historical controls, matched on post and whether the reply addressed the post or another comment and excluding self-matches. Generated replies had a median length of 32 words, compared with 17 for the controls. Longer replies have more opportunities to repeat a phrase.

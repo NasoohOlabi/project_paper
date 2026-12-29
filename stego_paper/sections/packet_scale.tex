@@ -1,0 +1,47 @@
+\subsubsection{Varying message size and compression}
+\label{sec:packet-scale}
+\input{../common/data/transport_scale_values.tex}
+
+We examined two further batches to distinguish the cost of carrying files of different lengths from the effect of compression. We report the two sends separately from the eleven above. The counts here precede the deletion tests in Section~\ref{sec:packet-replay}. The receiver again saw shuffled posts from a known sender and shared the original archived context. Of the 720 posts eligible for the unequal pair, 283 were also eligible in the earlier 256-byte study. The two new batches shared no post identifiers with each other.
+
+For each eligible post we retained up to 127 comments and deterministically extracted 32 topics from the thread. Each reply carried one stream bit, one slot bit and eight data bits. This allowed two positions per message on each post. We used the same local Bonsai~27B model through LM Studio. The sender requested three candidate phrasings per position and kept at most one reply. The receiver made a fresh classification call for each accepted reply.
+
+For the unequal pair we generated two uncompressed files of letters and digits with a fixed seed. Their lengths were 1,024 and 64 bytes. With $k=104$, $r=40$ and $d=1$, Eq.~\eqref{eq:packet-frames} gives ten blocks (1,440 planned replies) for the longer file and one block (144 replies) for the shorter one. The plan assigned both streams to the first 72 posts. After generation, 71 posts contained replies from both streams.
+
+Both recovered files matched their originals byte for byte. On one of 1,427 replies, the receiver chose a different topic from the sender's validator despite an identical prompt and temperature zero. That reply had room for exactly ten bits, leaving no spare check bit. The wrong byte reached the decoder in a block of the longer file that already had 18 missing bytes. Repairing those gaps and the erroneous byte used 20 of the block's 40 parity bytes.
+
+The large pair comprised two different 32,768-byte (32~KiB) UTF-8 excerpts of model request statistics with no prompt text. These records contain many repetitions. Including the three-byte original length, the two zlib bodies occupied 1,491 and 1,607 bytes. With $k=81$, $r=47$ and $d=20$, each body and its header fit in a single group of 20 blocks, requiring 2,560 planned replies per file.
+
+The local model stopped after 4,785 completed positions. We resumed at the first unfinished position. The model's reasoning mode was active after the restart, and 40 consecutive responses had empty answer fields. We restored the previous setting and kept all 40 gaps. The sender alternated between the two files and cycled through the 20 blocks of each file, so these gaps cost exactly one byte per block.
+
+A second reload interrupted validation after 5,061 positions. We retained the original candidate list and resumed the interrupted check with the same prompt, specifying the response mode on each subsequent request. The totals include both failed requests. No completed position was repeated.
+
+\begin{table}[H]
+\centering\small
+\caption{Local transfers of two files per batch. Body size excludes headers. The source-match row counts replies sharing eight consecutive words with an archived comment on the same post among all replies of at least eight words.}
+\label{tab:packet-scale}
+\begin{tabular}{lrr}
+\hline
+Metric & 1,024 and 64 bytes & Two 32~KiB files \\
+\hline
+Body bytes (both streams) & \PacketMixedBodyBytes & \PacketLargeBodyBytes \\
+Posts used / eligible & \PacketMixedUsed/\PacketMixedEligible & \PacketLargeUsed/\PacketLargeEligible \\
+Replies emitted / planned & \PacketMixedEmitted/\PacketMixedPlanned & \PacketLargeEmitted/\PacketLargePlanned \\
+Generation gaps & \PacketMixedOmitted & \PacketLargeOmitted \\
+Generation gaps by file & \PacketMixedFirstGaps{} and \PacketMixedSecondGaps & \PacketLargeFirstGaps{} and \PacketLargeSecondGaps \\
+Most gaps in one block & \PacketMixedPeak & \PacketLargePeak \\
+Receiver erasures by file & \PacketMixedFirstErasures{} and \PacketMixedSecondErasures & \PacketLargeFirstErasures{} and \PacketLargeSecondErasures \\
+Erroneous bytes corrected & \PacketMixedCorrectedErrors & \PacketLargeCorrectedErrors \\
+Source matches / eligible replies & \PacketMixedReused/\PacketMixedLong & \PacketLargeReused/\PacketLargeLong \\
+Total visible words & \PacketMixedWords & \PacketLargeWords \\
+Model calls (all roles) & \PacketMixedCalls & \PacketLargeCalls \\
+Files verified / 2 & \PacketMixedVerified/2 & \PacketLargeVerified/2 \\
+\hline
+\end{tabular}
+\end{table}
+
+Both 32~KiB files matched their originals byte for byte. Of the 1,271 posts used, 1,246 carried replies from both files. The sender left 508 gaps. Apart from the 40 empty answers, no candidate reached the model's topic check at 123 positions and none passed it at another 345. The receiver agreed with the sender on 4,611 of 4,612 topics. In the one disagreement, the reply had a spare check bit. The packet failed that check, adding one erasure to the second file. Its block therefore had 14 erasures instead of 13. The decoder filled 509 erasures across both files, with no block losing more than 18 bytes.
+
+The two bodies in Table~\ref{tab:packet-scale} occupied just 3,098 bytes before framing, or 4.7\% of the original 65,536 bytes. Even with this reduction the sender wrote 161,799 words, including 110 replies that reproduced an entire archived comment on the same post after normalization.
+
+Under the same block settings, two uncompressed 32~KiB files would require 53,760 replies each, or 107,520 replies across 26,880 posts. A separate transport test used synthetic posts and deterministic topic lookup. It retained the original post list, withheld 2,688 posts and recovered both uncompressed files from the remaining 96,768 replies. No language model was used in that test. The cost and reliability of generating that many replies with a model remain unmeasured.
